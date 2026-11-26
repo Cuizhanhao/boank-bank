@@ -1,4 +1,4 @@
-"""Build an allowlisted submission with tests, docs, hashes and no runtime data."""
+"""Build an allowlisted release with tests, docs, hashes and no runtime data."""
 import argparse
 from datetime import datetime, timezone, timedelta
 import hashlib
@@ -18,14 +18,13 @@ fund_calendar.py redemption_tracking.py settlement_rules.py funding_dialogue.py
 audit_verify.py bank_p1.py bank_v2.py banking.py bill_visuals.py birthday.py business_context.py
 check_conversation.py check_model.py config.py dialogue_focus.py evaluate_agent_loop.py
 evaluation.py formula_sandbox.py formula_worker.py initialize_fresh_demo.py intent_conditions.py spoken_language.py answer_grounding.py colloquial_analysis.py banking_guidance.py
-live_evaluation.py evaluate_understanding.py p0_evaluation.py package_submission.py planner.py prepare_judge_demo.py
+live_evaluation.py evaluate_understanding.py p0_evaluation.py package_release.py planner.py prepare_demo.py
 record_queries.py spending_insights.py savings_actions.py subscription_dialogue.py reset_demo_data.py risk_assessment.py sandbox_limits.py server.py support.py
 transaction_queries.py transfer_ocr.py user_assistance.py verify_package.py workflow_rollback.py workflow_navigation.py wealth_dialogue.py
 README.md .env.example .gitignore start.ps1 ocr_windows.ps1 requirements.txt package.json
-judge_launcher.py 评委快速启动.cmd'''.split()
-DOCS=['DEPLOYMENT.md','TESTING.md','SECURITY.md','ARCHITECTURE.md','DEMO-ACCEPTANCE.md','JUDGE-DEMO-DATA.md','QUICK-START.md','savings-flow.md','spending-insights.md','merchant-controls.md','portfolio-privacy-travel.md','workflow-navigation.md','spoken-language-upgrade.md','fund-calendar.md']
+launcher.py 启动泊岸客.cmd'''.split()
+DOCS=['DEPLOYMENT.md','TESTING.md','SECURITY.md','ARCHITECTURE.md','DEMO-ACCEPTANCE.md','DEMO-DATA.md','QUICK-START.md','savings-flow.md','spending-insights.md','merchant-controls.md','portfolio-privacy-travel.md','workflow-navigation.md','spoken-language-upgrade.md','fund-calendar.md']
 EVIDENCE=['live-evaluation-20261024.json','live-evaluation-20261024-after.json','live-evaluation-20261024-repair.json','live-evaluation-dialogue-focus.json']
-SUBMISSION_DOCS=['泊岸客银行智能体技术设计文档.docx','泊岸客银行智能体安全自评报告_精简版.docx','泊岸客银行智能体比赛答辩_定稿.pptx']
 SECRET=re.compile(rb'(?:sk-[A-Za-z0-9_-]{24,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16})')
 
 
@@ -74,13 +73,6 @@ def source_map(root=ROOT):
     add(root/'docs'/'user-profile.md')
     add(root/'docs'/'wealth-entry.md')
     for name in EVIDENCE:add(root/'docs'/name,'docs/evidence/'+name)
-    for name in SUBMISSION_DOCS:add(root/'submission'/name)
-    add(root/'submission'/'评委测试用例.txt','评委测试用例.txt')
-    add(root/'submission'/'泊岸客测试用例_日常口语版.txt','泊岸客测试用例_日常口语版.txt')
-    for name in ['spending-insights-live-verified.json','submission-20261028-verification.json']:
-        add(root/'reports'/name,'docs/evidence/'+name)
-    for name in ['forgotten-password-live-20261030.json','forgotten-password-verification.json','忘记密码建议验证-20261030.md']:
-        add(root/'reports'/name,'docs/evidence/'+name)
     report=root/'reports'/'verification.json'
     if report.is_file():add(report)
     return dict(sorted(result.items()))
@@ -106,8 +98,7 @@ def check_content(name,content):
 
 def build(root=ROOT,output=None):
     root=Path(root).resolve();files=source_map(root)
-    required=['server.py','planner.py','agent.py','README.md','static/index.html','scripts/run_checks.py','verify_package.py','docs/DEPLOYMENT.md','docs/TESTING.md','reports/verification.json','评委测试用例.txt',
-              *['submission/'+name for name in SUBMISSION_DOCS]]
+    required=['server.py','planner.py','agent.py','README.md','static/index.html','scripts/run_checks.py','verify_package.py','docs/DEPLOYMENT.md','docs/TESTING.md','reports/verification.json']
     missing=[name for name in required if name not in files]
     if missing:raise ValueError('Required files missing: '+', '.join(missing))
     verification=json.loads(files['reports/verification.json'].read_text(encoding='utf-8'))
@@ -119,7 +110,7 @@ def build(root=ROOT,output=None):
     payload['BUILD-INFO.json']=(json.dumps(build_info,ensure_ascii=False,indent=2)+'\n').encode('utf-8')
     manifest={'format':'boanke-files-v1','files':[{'path':name,'bytes':len(content),'sha256':hashlib.sha256(content).hexdigest()} for name,content in sorted(payload.items())]}
     payload['FILES.json']=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode('utf-8')
-    output=Path(output) if output else root/'submission'/'source';output.mkdir(parents=True,exist_ok=True)
+    output=Path(output) if output else root/'dist';output.mkdir(parents=True,exist_ok=True)
     stamp=datetime.now(timezone(timedelta(hours=8))).strftime('%Y%m%d-%H%M%S-%f')
     target=output/('boanke-bank-agent-'+stamp+'.zip')
     with ZipFile(target,'x',compression=ZIP_DEFLATED) as archive:

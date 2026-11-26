@@ -42,7 +42,7 @@ function openStatement(selection=null){
   if(!selection)return showStatementOptions();
   let dialog=$('#statement-dialog');if(dialog?.open)return;
   if(!dialog){dialog=document.createElement('dialog');dialog.id='statement-dialog';dialog.setAttribute('aria-label','打印模拟流水');document.body.append(dialog);}
-  dialog.innerHTML='<h2>模拟账户流水</h2><p>仅供比赛演示，不是银行交易证明。</p><form class="statement-controls"><label>开始日期<input name="start" type="date" required></label><label>结束日期<input name="end" type="date" required></label><button class="secondary" type="submit">查询并预览</button></form><p class="statement-error" role="alert"></p><section id="statement-preview"></section><div class="statement-controls"><button type="button" class="primary" id="statement-print" disabled>打印 / 另存为 PDF</button><button type="button" class="secondary" id="statement-close">返回对话</button></div>';
+  dialog.innerHTML='<h2>模拟账户流水</h2><p>仅供功能演示，不是银行交易证明。</p><form class="statement-controls"><label>开始日期<input name="start" type="date" required></label><label>结束日期<input name="end" type="date" required></label><button class="secondary" type="submit">查询并预览</button></form><p class="statement-error" role="alert"></p><section id="statement-preview"></section><div class="statement-controls"><button type="button" class="primary" id="statement-print" disabled>打印 / 另存为 PDF</button><button type="button" class="secondary" id="statement-close">返回对话</button></div>';
     const form=dialog.querySelector('form'),print=$('#statement-print');
     const directionLabel=document.createElement('label');
     directionLabel.innerHTML='流水类型<select name="direction"><option value="all">全部</option><option value="income">收入</option><option value="expense">支出</option></select>';

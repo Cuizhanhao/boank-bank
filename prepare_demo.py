@@ -1,4 +1,4 @@
-"""Create a fresh judge dataset only. Refuses to overwrite any existing database."""
+"""Create a fresh demo dataset only. Refuses to overwrite any existing database."""
 import argparse
 import json
 from datetime import datetime, timedelta
@@ -38,7 +38,7 @@ def prepare(path, clock=None):
         bank.db.execute('DELETE FROM audit')
         bank.db.execute("DELETE FROM sqlite_sequence WHERE name='audit'")
         bank.db.execute('UPDATE account SET balance=?,risk=0,failures=0,locked=0 WHERE id=1',(balance,))
-        bank.db.execute('INSERT INTO ledger VALUES(?,?,?,?,?,?,NULL)',('judge-opening',opening_at.isoformat(),'opening','评审模拟期初资金','期初',balance-sum(r[5] for r in rows)))
+        bank.db.execute('INSERT INTO ledger VALUES(?,?,?,?,?,?,NULL)',('judge-opening',opening_at.isoformat(),'opening','演示模拟期初资金','期初',balance-sum(r[5] for r in rows)))
         bank.db.executemany('INSERT INTO ledger VALUES(?,?,?,?,?,?,?)',rows)
         # Explicit evidence links, never infer a protocol merely from its display name.
         for month in months:
@@ -68,8 +68,8 @@ def prepare(path, clock=None):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--create-judge-data',action='store_true')
+    parser.add_argument('--create-demo-data','--create-judge-data',dest='create_judge_data',action='store_true')
     parser.add_argument('--database',type=Path,default=Path(__file__).resolve().parent/'data'/'bank.sqlite3',help='New database path; existing files are never overwritten.')
     args=parser.parse_args()
-    if not args.create_judge_data:parser.error('需要 --create-judge-data')
+    if not args.create_judge_data:parser.error('需要 --create-demo-data')
     print(json.dumps(prepare(args.database),ensure_ascii=False,indent=2))

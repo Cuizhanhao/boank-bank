@@ -154,7 +154,7 @@ class ServiceBank(Bank):
             'card_loss':'挂失会改变卡片使用状态，须模拟强验证。',
             'card_unlock':'解挂会恢复卡片使用状态，须模拟强验证。',
             'card_limit':'调整交易限额会改变卡片使用约束，本原型采用红色验证策略。',
-            'subscription_list':'按赛题要求，订阅查询需用户明确确认。',
+            'subscription_list':'为保护用户授权，订阅查询需用户明确确认。',
             'subscription_cancel':'取消本地代扣协议需用户明确确认，不影响历史扣费。',
             'card_apply':'申请模拟银行卡需用户明确确认。',
             'aa_request':'创建应收单需用户明确确认，不会自动扣款或增加余额。'

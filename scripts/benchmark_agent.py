@@ -24,7 +24,7 @@ sys.path.insert(0,str(ROOT))
 from bank_p1 import ProductBank as BaseBank,ProductAgent
 from banking import now
 from config import load_config
-from prepare_judge_demo import prepare
+from prepare_demo import prepare
 from scripts.evaluate_chinese_banking import evaluate_one,financial_state
 
 DATA=ROOT/'evaluation_sets'/'agent_benchmark_v1.json'

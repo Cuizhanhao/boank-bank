@@ -35,7 +35,7 @@ def main():
         if not integrity['ok']:raise RuntimeError('Manifest verification failed')
         run([sys.executable,'scripts/run_checks.py','--output','reports/extracted-verification.json'])
         tests=json.loads((root/'reports/extracted-verification.json').read_text(encoding='utf-8'))
-        seed=json.loads(run([sys.executable,'prepare_judge_demo.py','--create-judge-data']))
+        seed=json.loads(run([sys.executable,'prepare_demo.py','--create-judge-data']))
         with socket.socket() as sock:sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
         process=subprocess.Popen([sys.executable,'server.py','--port',str(port)],cwd=root,env=env,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         try:
@@ -61,7 +61,7 @@ def main():
             except subprocess.TimeoutExpired:process.kill();process.wait(timeout=5)
         launcher_code='''from pathlib import Path
 import json, urllib.request
-from judge_launcher import DEFAULTS, save_config, start_service, stop_service, ensure_judge_data
+from launcher import DEFAULTS, save_config, start_service, stop_service, ensure_judge_data
 root=Path.cwd()
 config={**DEFAULTS,'BANK_MODEL_PROVIDER':'rules'}
 save_config(root,config)

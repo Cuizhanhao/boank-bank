@@ -57,4 +57,4 @@ python scripts/benchmark_agent.py --live --source-review reports/agent-benchmark
 python scripts/benchmark_agent.py --rescore reports/agent-benchmark-live.json --reviews reports/agent-benchmark-reviews.json --output reports/agent-benchmark-reviewed.json
 ```
 
-建议答辩前由两名人员独立复核，并记录分歧。当前自动或AI辅助复核不能描述为独立人工盲审。幻觉指标仅针对知识末轮回答，业务解释、长对话与所有真实银行政策仍需扩展评测。
+建议发布前由两名人员独立复核，并记录分歧。当前自动或AI辅助复核不能描述为独立人工盲审。幻觉指标仅针对知识末轮回答，业务解释、长对话与所有真实银行政策仍需扩展评测。

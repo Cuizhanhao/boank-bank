@@ -1,4 +1,4 @@
-"""Local judge setup GUI. Credentials travel through stdin or .env, never argv."""
+"""Local project setup GUI. Credentials travel through stdin or .env, never argv."""
 import argparse
 from contextlib import closing
 import json
@@ -73,7 +73,7 @@ def save_config(root,config):
     try:
         with tempfile.NamedTemporaryFile('w',encoding='utf-8',dir=root,prefix='.env-',suffix='.tmp',delete=False) as stream:
             temporary=Path(stream.name)
-            stream.write('# Local judge setup. Do not publish this file.\n')
+            stream.write('# Local project setup. Do not publish this file.\n')
             for key in CONFIG_KEYS:stream.write(key+'='+clean[key]+'\n')
             stream.flush();os.fsync(stream.fileno())
         os.chmod(temporary,0o600);os.replace(temporary,target);temporary=None
@@ -123,17 +123,17 @@ def model_worker():
 
 def ensure_judge_data(root):
     root=Path(root);path=root/'data'/'judge-review.sqlite3'
-    if path.is_symlink():raise SetupError('评审数据库不能为链接。')
+    if path.is_symlink():raise SetupError('演示数据库不能为链接。')
     if path.exists():
         try:
             uri=path.resolve().as_uri()+'?mode=ro'
             with closing(sqlite3.connect(uri,uri=True)) as db:
                 if db.execute('PRAGMA quick_check').fetchone()[0]!='ok' or not db.execute('SELECT 1 FROM account WHERE id=1').fetchone():raise ValueError()
-        except (sqlite3.Error,ValueError):raise SetupError('已有评审库无法核验，未覆盖。请改用新的解压目录。') from None
-        return path,'已复用评审库，保留已有交易、测评及办理记录。'
-    from prepare_judge_demo import prepare
+        except (sqlite3.Error,ValueError):raise SetupError('已有演示库无法核验，未覆盖。请改用新的解压目录。') from None
+        return path,'已复用演示库，保留已有交易、测评及办理记录。'
+    from prepare_demo import prepare
     try:prepare(path)
-    except Exception:raise SetupError('评审数据初始化失败，未覆盖其他库；请检查目录权限。') from None
+    except Exception:raise SetupError('演示数据初始化失败，未覆盖其他库；请检查目录权限。') from None
     return path,'已初始化100万元、三个月收支和7万元模拟持仓。'
 
 
@@ -198,7 +198,7 @@ class JudgeLauncher:
         from tkinter import ttk, messagebox
         self.tk=tk;self.ttk=ttk;self.messagebox=messagebox;self.window=window;self.root=Path(root);self.events=queue.Queue();self.process=None;self.address=None;self.busy=False
         existing=read_config(root)
-        window.title('泊岸客 · 评委快速启动');window.geometry('660x'+str(min(740,max(600,window.winfo_screenheight()-100))));window.minsize(620,560);window.configure(bg='#f7f7f7')
+        window.title('泊岸客 · 快速启动');window.geometry('660x'+str(min(740,max(600,window.winfo_screenheight()-100))));window.minsize(620,560);window.configure(bg='#f7f7f7')
         style=ttk.Style();style.theme_use('clam');style.configure('TFrame',background='#f7f7f7');style.configure('TLabel',background='#f7f7f7',font=('Microsoft YaHei UI',10));style.configure('TButton',font=('Microsoft YaHei UI',10),padding=(12,7));style.configure('TCheckbutton',background='#f7f7f7',font=('Microsoft YaHei UI',9))
         outer=ttk.Frame(window);outer.pack(fill='both',expand=True)
         canvas=tk.Canvas(outer,highlightthickness=0,bg='#f7f7f7');scroll=ttk.Scrollbar(outer,orient='vertical',command=canvas.yview);canvas.configure(yscrollcommand=scroll.set)
@@ -209,7 +209,7 @@ class JudgeLauncher:
         canvas.bind('<Configure>',lambda event:canvas.itemconfigure(body,width=event.width))
         canvas.bind('<MouseWheel>',lambda event:canvas.yview_scroll(-int(event.delta/120),'units'))
         ttk.Label(frame,text='泊岸客',font=('Microsoft YaHei UI',23,'bold')).grid(row=0,column=0,columnspan=2,sticky='w')
-        ttk.Label(frame,text='配置一次，启动评审环境',foreground='#777').grid(row=1,column=0,columnspan=2,sticky='w',pady=(4,20))
+        ttk.Label(frame,text='配置一次，启动演示环境',foreground='#777').grid(row=1,column=0,columnspan=2,sticky='w',pady=(4,20))
         self.labels={'DeepSeek / 兼容云端接口':'cloud','本机 Ollama':'ollama','离线规则模式':'rules'}
         self.provider=tk.StringVar(value=next(k for k,v in self.labels.items() if v==existing.get('BANK_MODEL_PROVIDER','cloud')))
         self.endpoint=tk.StringVar(value=existing['BANK_MODEL_URL']);self.model=tk.StringVar(value=existing['BANK_MODEL_NAME']);self.key=tk.StringVar(value=existing['BANK_MODEL_KEY'])
@@ -225,7 +225,7 @@ class JudgeLauncher:
         ttk.Label(frame,text='兼容接口请填写完整 /chat/completions 地址及实际可用模型。',foreground='#777',font=('Microsoft YaHei UI',9)).grid(row=8,column=0,columnspan=2,sticky='w')
         self.check_first=tk.BooleanVar(value=True)
         self.check_box=ttk.Checkbutton(frame,text='启动前测试一次模型连接（会产生少量API用量）',variable=self.check_first);self.check_box.grid(row=9,column=0,columnspan=2,sticky='w',pady=(16,6))
-        ttk.Label(frame,text='首次自动创建评审库；已有评审库保留并复用。\n若8765被占用，会选择其他空闲端口。',foreground='#777',font=('Microsoft YaHei UI',9)).grid(row=10,column=0,columnspan=2,sticky='w',pady=(4,14))
+        ttk.Label(frame,text='首次自动创建演示库；已有演示库保留并复用。\n若8765被占用，会选择其他空闲端口。',foreground='#777',font=('Microsoft YaHei UI',9)).grid(row=10,column=0,columnspan=2,sticky='w',pady=(4,14))
         buttons=ttk.Frame(frame);buttons.grid(row=11,column=0,columnspan=2,sticky='ew')
         self.test_button=ttk.Button(buttons,text='测试模型连接',command=self.test);self.test_button.pack(side='left')
         self.start_button=ttk.Button(buttons,text='保存配置并启动',command=self.start);self.start_button.pack(side='left',padx=8)
@@ -265,7 +265,7 @@ class JudgeLauncher:
         if self.process and self.process.poll() is None:self.open_browser();return
         try:config=self.config()
         except SetupError as error:self.messagebox.showerror('检查配置',str(error));return
-        check=self.check_first.get();self.status.set('正在准备评审环境…')
+        check=self.check_first.get();self.status.set('正在准备演示环境…')
         def job():
             if check and config['BANK_MODEL_PROVIDER']!='rules':
                 self.events.put(('status','正在测试模型；测试失败时不替换原配置…'));test_model(config,self.root)

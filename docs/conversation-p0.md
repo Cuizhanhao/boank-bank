@@ -26,7 +26,7 @@
 
 合格标准：全量自动化通过；最终26组39轮专项检查全部通过；没有未预期资金提案或执行；已知预算/期限不重复追问；最终事实性回复复核未发现无依据陈述。真实模型调用次数单独报告，快捷处理不能计为大模型准确率。
 
-结果文件包括`reports/conversation-p0-accepted-checks.json`、开发及两组留出集的首次/最终报告、`reports/conversation-p0-acceptance.md`。事实复核由开发助手完成，不是独立双盲人工评审。小样本通过不代表开放问题零幻觉或生产级成功率。
+结果文件包括`reports/conversation-p0-accepted-checks.json`、开发及两组留出集的首次/最终报告、`reports/conversation-p0-acceptance.md`。事实复核由开发助手完成，不是独立双盲人工演示。小样本通过不代表开放问题零幻觉或生产级成功率。
 
 ## 复现
 

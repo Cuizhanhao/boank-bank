@@ -4,7 +4,7 @@ from pathlib import Path
 from datetime import datetime
 from banking import TZ
 from bank_p1 import ProductBank
-from prepare_judge_demo import prepare
+from prepare_demo import prepare
 
 
 class JudgeDataTest(unittest.TestCase):

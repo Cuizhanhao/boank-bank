@@ -66,7 +66,7 @@ const WealthChat={
       prefs.liquidity?({instant:'须立即到账',flexible:'不锁定，可等赎回',locked:'接受持有期'})[prefs.liquidity]:null,
       prefs.accept_loss===false?'本金不可损失':null,
       prefs.risk_ceiling?'最高 R'+prefs.risk_ceiling:null,
-      advice.assessment.valid?'测评 C'+advice.assessment.level+(advice.assessment.demo?'（评审演示）':''):null])if(text)summary.append(this.node('span',text));panel.append(summary);
+      advice.assessment.valid?'测评 C'+advice.assessment.level+(advice.assessment.demo?'（本地演示）':''):null])if(text)summary.append(this.node('span',text));panel.append(summary);
     if(advice.explanation?.length){const details=this.node('details');details.append(this.node('summary','查看收支依据与测算假设'));for(const line of advice.explanation)details.append(this.node('p',line));panel.append(details);}
     if(advice.changes.length)panel.append(this.node('small','已更新本次需求，其他已说明条件继续沿用。'));
     const update=async patch=>handleResult(await api('wealth/advice',{patch}));
@@ -170,7 +170,7 @@ const WealthChat={
     panel.dataset.assistanceStage='assessment';
     const schema=state.account.questionnaire,questions=schema.questions,draft={version:schema.version,choices:Array(questions.length).fill(null)};this.assessmentDraft=draft;
     let step=0,finished=false;const body=this.node('div');
-    const demo=this.button('评审演示：一键测评 C5',async()=>complete('assessment/demo',{demo:true}));
+    const demo=this.button('本地演示：一键测评 C5',async()=>complete('assessment/demo',{demo:true}));
     panel.append(this.node('small','一年有效；本地参考问卷非统一官方试卷。演示一键结果不代表真实风险能力。'),demo,body);
     const complete=async(path,data)=>{
       if(finished)return;

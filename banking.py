@@ -404,7 +404,7 @@ class Bank:
         result = evaluate({'version': RISK_VERSION, 'choices': choices,
                            'capacity': True, 'truthful': True})
         result.update(demo=True, source='judge-demo',
-                      disclaimer='评审演示自动生成的 C5 模拟等级，不代表本人实际风险承受能力或正式测评结果；仅用于本地模拟业务检阅，不构成投资建议。')
+                      disclaimer='本地演示自动生成的 C5 模拟等级，不代表本人实际风险承受能力或正式测评结果；仅用于本地模拟业务检阅，不构成投资建议。')
         return self._record_assessment({'source': 'synthetic-fixture', 'choices': choices,
                                        'user_attestation': False}, result,
                                        'DEMO_RISK_QUICK_ASSESSED')

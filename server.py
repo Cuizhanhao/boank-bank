@@ -265,7 +265,7 @@ def serve(port=8765, database=None):
                     result = bank.assess(body.get('answers'))
                 elif path == '/api/assessment/demo':
                     if body.get('demo') is not True:
-                        raise BankError('请明确选择评审演示一键测评。')
+                        raise BankError('请明确选择本地演示一键测评。')
                     result = bank.assess_demo()
                 elif path == '/api/report':
                     from bill_records import browse

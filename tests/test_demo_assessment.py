@@ -26,7 +26,7 @@ class DemoAssessmentTests(unittest.TestCase):
         event = self.bank.audit_log()['entries'][0]
         self.assertEqual(event['event'], 'DEMO_RISK_QUICK_ASSESSED')
         self.assertFalse(event['detail']['answers']['user_attestation'])
-        self.assertIn('评审一键演示', assessment_result(self.bank)['message'])
+        self.assertIn('演示一键演示', assessment_result(self.bank)['message'])
 
     def test_lock_is_not_bypassed(self):
         with self.bank.db:

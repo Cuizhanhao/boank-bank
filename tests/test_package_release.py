@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from zipfile import ZipFile
-from package_submission import source_map, check_content, build
+from package_release import source_map, check_content, build
 from verify_package import verify
 
 
@@ -39,18 +39,6 @@ class SubmissionTests(unittest.TestCase):
     def test_packager_requires_verified_source(self):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaisesRegex(ValueError,'Required files missing'):build(directory)
-
-    def test_current_judge_materials_and_text_cases_are_selected(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);folder=root/'submission';folder.mkdir()
-            names=['泊岸客银行智能体技术设计文档.docx','泊岸客银行智能体安全自评报告_精简版.docx',
-                   '泊岸客银行智能体安全自评报告.docx','泊岸客银行智能体比赛答辩_定稿.pptx','评委测试用例.txt']
-            for name in names:(folder/name).write_bytes(b'fixture')
-            found=source_map(root)
-            self.assertIn('评委测试用例.txt',found)
-            self.assertIn('submission/泊岸客银行智能体安全自评报告_精简版.docx',found)
-            self.assertIn('submission/泊岸客银行智能体比赛答辩_定稿.pptx',found)
-            self.assertNotIn('submission/泊岸客银行智能体安全自评报告.docx',found)
 
     def test_credentials_inside_word_and_powerpoint_xml_are_rejected(self):
         secret=('sk-'+'a'*32).encode()

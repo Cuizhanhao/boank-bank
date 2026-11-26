@@ -38,8 +38,8 @@ py -m unittest discover -s tests -p test_http.py -v
 | test_assistant_services.py、test_wealth_expansion.py | 预算、备用金、期限与产品筛选 |
 | test_transfer_ocr.py、transfer-image.test.js | OCR字段提取与人工核对 |
 | test_judge_data.py、test_demo_expenses.py | 新库样本、消费与账本平衡 |
-| test_judge_launcher.py | 配置原子保存、Key不入命令参数、模型检测失败、旧库保留、端口与进程归属、启动器锁、GUI构造 |
-| test_package_submission.py | 文件白名单、敏感格式扫描、清单及篡改检测 |
+| test_launcher.py | 配置原子保存、Key不入命令参数、模型检测失败、旧库保留、端口与进程归属、启动器锁、GUI构造 |
+| test_package_release.py | 文件白名单、敏感格式扫描、清单及篡改检测 |
 | *.test.js | 排版、词条、业务卡片、语音与操作协助 |
 
 `risk_fixtures.py`和`ocr_fixture.ps1`是测试辅助。测试项可能包含多个断言，数量不等于独立攻击用例数。
@@ -63,9 +63,9 @@ py evaluate_agent_loop.py
 源码包可在独立临时目录再次核验和测试：
 
 ```powershell
-py scripts/verify_release.py submission/source/实际文件名.zip --output reports/release-verification.json
+py scripts/verify_release.py dist/实际文件名.zip --output reports/release-verification.json
 ```
 
-该命令解压、检查清单、重跑离线测试、生成新评审库，并在临时端口验证健康接口、首页与余额查询。只终止自身测试进程，不改现有服务和数据库；不提交资金确认。使用已解压副本时，将参数替换为原ZIP的实际路径。
+该命令解压、检查清单、重跑离线测试、生成新演示库，并在临时端口验证健康接口、首页与余额查询。只终止自身测试进程，不改现有服务和数据库；不提交资金确认。使用已解压副本时，将参数替换为原ZIP的实际路径。
 
 自动化不能证明实际麦克风、扬声器、Windows OCR引擎及移动端兼容。按[DEMO-ACCEPTANCE.md](DEMO-ACCEPTANCE.md)检查。当前不包含真实认证、银行回执对账、通用代码逃逸及第三方渗透测试。

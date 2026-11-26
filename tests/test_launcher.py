@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch, MagicMock
 
-from judge_launcher import DEFAULTS, CONFIG_KEYS, SetupError, read_config, validate_config, save_config, isolated_env, test_model as check_model_connection, ensure_judge_data, choose_port, start_service, stop_service, LauncherLock
+from launcher import DEFAULTS, CONFIG_KEYS, SetupError, read_config, validate_config, save_config, isolated_env, test_model as check_model_connection, ensure_judge_data, choose_port, start_service, stop_service, LauncherLock
 
 
 class JudgeLauncherTests(unittest.TestCase):
@@ -25,7 +25,7 @@ class JudgeLauncherTests(unittest.TestCase):
             root=Path(directory);original={**DEFAULTS,'BANK_MODEL_KEY':'fake-test-only'}
             save_config(root,original);self.assertEqual(read_config(root),original)
             before=(root/'.env').read_bytes()
-            with patch('judge_launcher.os.replace',side_effect=OSError('denied')):
+            with patch('launcher.os.replace',side_effect=OSError('denied')):
                 with self.assertRaises(SetupError):save_config(root,{**original,'BANK_MODEL_KEY':'changed-fake'})
             self.assertEqual((root/'.env').read_bytes(),before)
             self.assertEqual(list(root.glob('.env-*.tmp')),[])
@@ -39,7 +39,7 @@ class JudgeLauncherTests(unittest.TestCase):
 
     def test_model_test_uses_stdin_and_does_not_echo_worker_details(self):
         config={**DEFAULTS,'BANK_MODEL_KEY':'fake-test-only'}
-        with patch('judge_launcher.subprocess.run') as run:
+        with patch('launcher.subprocess.run') as run:
             run.return_value=MagicMock(returncode=0,stdout=json.dumps({'ok':True}))
             self.assertIn('通过',check_model_connection(config))
             self.assertNotIn('fake-test-only',str(run.call_args.args[0]))
@@ -47,11 +47,11 @@ class JudgeLauncherTests(unittest.TestCase):
             run.return_value=MagicMock(returncode=1,stdout=json.dumps({'ok':False,'reason':'bad fake-test-only'}))
             with self.assertRaises(SetupError) as error:check_model_connection(config)
             self.assertNotIn('fake-test-only',str(error.exception))
-        with patch('judge_launcher.subprocess.run',side_effect=subprocess.TimeoutExpired('worker',65)):
+        with patch('launcher.subprocess.run',side_effect=subprocess.TimeoutExpired('worker',65)):
             with self.assertRaisesRegex(SetupError,'超时'):check_model_connection(config)
 
     def test_rules_mode_never_calls_model_and_env_is_not_inherited(self):
-        with patch('judge_launcher.subprocess.run') as run:
+        with patch('launcher.subprocess.run') as run:
             check_model_connection({**DEFAULTS,'BANK_MODEL_PROVIDER':'rules'});run.assert_not_called()
         with patch.dict('os.environ',{'BANK_MODEL_KEY':'fake-secret','BANK_MODEL_PROVIDER':'cloud'}):
             env=isolated_env();self.assertNotIn('BANK_MODEL_KEY',env);self.assertNotIn('BANK_MODEL_PROVIDER',env)
@@ -84,7 +84,7 @@ class JudgeLauncherTests(unittest.TestCase):
             process=MagicMock();process.poll.return_value=None
             response=MagicMock();response.__enter__.return_value=response
             response.read.return_value=json.dumps({'ok':True,'mode':'local-simulation','planner':{'provider':'rules'}}).encode()
-            with patch('judge_launcher.ensure_judge_data',return_value=(root/'data'/'judge-review.sqlite3','fixture')),patch('judge_launcher.subprocess.Popen',return_value=process) as popen,patch('judge_launcher.urllib.request.urlopen',return_value=response):
+            with patch('launcher.ensure_judge_data',return_value=(root/'data'/'judge-review.sqlite3','fixture')),patch('launcher.subprocess.Popen',return_value=process) as popen,patch('launcher.urllib.request.urlopen',return_value=response):
                 actual,address,note=start_service(root,config,port=12345)
             self.assertIs(actual,process);self.assertEqual(address,'http://127.0.0.1:12345/')
             self.assertNotIn('BANK_MODEL_KEY',popen.call_args.kwargs['env'])
@@ -105,11 +105,11 @@ class JudgeLauncherTests(unittest.TestCase):
     @unittest.skipUnless(os.name=='nt','Windows GUI construction check')
     def test_gui_builds_masked_key_and_requires_explicit_network_action(self):
         import tkinter as tk
-        from judge_launcher import JudgeLauncher
+        from launcher import JudgeLauncher
         with tempfile.TemporaryDirectory() as directory:
             window=tk.Tk();window.withdraw()
             try:
-                with patch('judge_launcher.test_model') as network,patch('judge_launcher.start_service') as start:
+                with patch('launcher.test_model') as network,patch('launcher.start_service') as start:
                     app=JudgeLauncher(window,directory);window.update_idletasks()
                     self.assertEqual(app.key.get(),'');self.assertEqual(app.entries[2].cget('show'),'●')
                     self.assertFalse((Path(directory)/'.env').exists());network.assert_not_called();start.assert_not_called()

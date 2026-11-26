@@ -35,7 +35,7 @@ def assessment_result(bank):
         if not facts['eligible'] or facts['lowest']:
             lines.append('当前适当性条件不支持直接申购，请先核实测评及产品要求。')
         if facts['demo']:
-            lines.append('该等级由评审一键演示生成，不代表本人实际风险承受能力；可重新填写问卷覆盖。')
+            lines.append('该等级由演示一键演示生成，不代表本人实际风险承受能力；可重新填写问卷覆盖。')
     lines.append('以上来自本地模拟测评记录，不代表持牌机构的适当性意见。')
     bank.audit('TOOL_RESULT', {'tool': 'assessment_status', 'facts': facts})
     return {'message': '\n'.join('- '+line for line in lines), 'view': 'overview',

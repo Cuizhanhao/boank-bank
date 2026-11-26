@@ -165,8 +165,8 @@ function renderRiskQuestionnaire(){
   if(!$('#assessment-demo')){
     const demo=document.createElement('section');demo.className='assessment-demo';
     const copy=document.createElement('div');
-    const title=document.createElement('strong');title.textContent='评审快速体验';
-    const note=document.createElement('p');note.textContent='一键生成最高 C5 模拟等级，仅供评审演示，不代表真实风险能力。购买仍需确认与强验证。';
+    const title=document.createElement('strong');title.textContent='演示快速体验';
+    const note=document.createElement('p');note.textContent='一键生成最高 C5 模拟等级，仅供本地演示，不代表真实风险能力。购买仍需确认与强验证。';
     copy.append(title,note);
     const button=document.createElement('button');button.id='assessment-demo';button.type='button';button.className='primary';button.textContent='一键测评 · C5';
     button.addEventListener('click',()=>act(async()=>{
@@ -249,7 +249,7 @@ async function refresh() {
   $('#bill-month').textContent=state.month;
   $('#category-chart').innerHTML=state.categories.map(c=>`<div class="chart-row"><span>${esc(c.category)}</span><progress class="chart-progress" max="${state.expense || 1}" value="${c.amount}" aria-label="${esc(c.category)}消费占比"></progress><span>${yuan(c.amount)}</span></div>`).join('') || '<p class="muted">本月暂无消费。</p>';
   const assessment=state.account.assessment;
-  const assessmentPrefix=assessment?.demo?'评审演示 · ':'';
+  const assessmentPrefix=assessment?.demo?'本地演示 · ':'';
   $('#risk-badge').textContent=assessment?.valid?assessmentPrefix+'当前 C'+state.account.risk+' '+assessment.label:assessment?.status||'未测评';
   $('#assessment-status').textContent=assessment?.valid?assessmentPrefix+'C'+state.account.risk+' '+assessment.label+' · 有效至 '+assessment.expires_at.slice(0,10):'未测评或已过期 · 完成测评后才可申购';
   $('#open-assessment').textContent=assessment?.valid?'重新测评':'前往测评';

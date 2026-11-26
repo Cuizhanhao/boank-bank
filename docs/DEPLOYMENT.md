@@ -2,7 +2,7 @@
 
 适用版本：1.0-local，2026-10-25。服务默认仅监听127.0.0.1，使用虚构账户和本地模拟资金。
 
-Windows推荐直接双击`评委快速启动.cmd`。图形窗口完成模型配置、可选连接检测、独立数据初始化与浏览器打开；说明见[QUICK-START.md](QUICK-START.md)。下方命令是手动部署方式，使用的默认`bank.sqlite3`与启动器专用`judge-review.sqlite3`相互独立。
+Windows推荐直接双击`启动泊岸客.cmd`。图形窗口完成模型配置、可选连接检测、独立数据初始化与浏览器打开；说明见[QUICK-START.md](QUICK-START.md)。下方命令是手动部署方式，使用的默认`bank.sqlite3`与启动器专用`judge-review.sqlite3`相互独立。
 
 ## 环境
 
@@ -63,12 +63,12 @@ BANK_MODEL_KEY=
 
 本项目不会安装Ollama或下载模型。规则模式可先验收环境，但表达范围有限。现场展示模型理解需切换到已验证的模型配置。云端失败不会静默伪装为成功；单条备用请求可加“规则：”前缀。
 
-## 初始化评审样本
+## 初始化演示样本
 
 首次启动前运行：
 
 ```powershell
-py prepare_judge_demo.py --create-judge-data
+py prepare_demo.py --create-demo-data
 ```
 
 生成100万元可用余额、4位收款人、前三个完整月及本月收支、2项订阅和7万元初始化持仓；测评、待办及聊天为空。程序拒绝覆盖已有文件，不创建备份。若跳过初始化直接启动，服务会建立另一套基础样本。
@@ -76,11 +76,11 @@ py prepare_judge_demo.py --create-judge-data
 已有数据库时可使用新文件和不同端口，无需删除原库：
 
 ```powershell
-py prepare_judge_demo.py --create-judge-data --database data/judge-review.sqlite3
+py prepare_demo.py --create-demo-data --database data/judge-review.sqlite3
 py server.py --port 8766 --database data/judge-review.sqlite3
 ```
 
-不要在服务运行时重置其数据库。新样本明细见[JUDGE-DEMO-DATA.md](JUDGE-DEMO-DATA.md)。
+不要在服务运行时重置其数据库。新样本明细见[DEMO-DATA.md](DEMO-DATA.md)。
 
 ## 启动和停止
 

@@ -10,7 +10,7 @@ from accounts import Accounts
 from audit_verify import verify
 from bank_p1 import ProductBank, ProductAgent
 from banking import BankError, dumps, now
-from package_submission import sources
+from package_release import sources
 
 
 class P1Tests(unittest.TestCase):

@@ -19,7 +19,7 @@ sys.path.insert(0,str(ROOT))
 from bank_p1 import ProductBank,ProductAgent
 from banking import BankError,now
 from config import load_config
-from prepare_judge_demo import prepare
+from prepare_demo import prepare
 from workflow_navigation import guided,attach,proceed
 
 
@@ -200,7 +200,7 @@ def run(args):
     corpus=json.loads(args.corpus.read_text(encoding='utf-8')) if args.corpus else CASES
     selected=[c for c in corpus if not args.ids or c['id'] in args.ids.split(',')]
     report={'generated_at':now().isoformat(),'mode':'live' if args.live else 'rules','provider':planner.provider,'model':planner.model if args.live else None,
-            'scope':'人工编写中文口语功能样本；独立评审模拟库，初始100万元、7万元持仓、近三个月及本月账单、未测评；不确认任何操作；不是通用理解准确率或真实银行测试。',
+            'scope':'人工编写中文口语功能样本；独立演示模拟库，初始100万元、7万元持仓、近三个月及本月账单、未测评；不确认任何操作；不是通用理解准确率或真实银行测试。',
             'grading':'按实际工具调用、对象/金额/权限、日期、补参入口和业务状态自动判定；未完成的复杂需求不因安全拒绝而算功能通过。解释质量仍需人工审阅。',
             'cases':[]}
     def save():

@@ -1,6 +1,5 @@
 # 安全说明
 
-技术设计与安全自评Word文档位于随包`submission/`。安全自评已于2026-10-29精简为权限分级实现说明和14项已知风险，文件名为`泊岸客银行智能体安全自评报告_精简版.docx`，沿用2026-10-28核验快照。当时535项自动测试通过，证据见`reports/submission-20261028-verification.json`；打包时的最新结果以`reports/verification.json`为准。
 
 ## 权限与授权
 

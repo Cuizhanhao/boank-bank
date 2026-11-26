@@ -79,7 +79,7 @@ class ProductBank(BirthdayMixin, ServiceBank):
         card=self.db.execute("SELECT name FROM cards WHERE id='card1'").fetchone()
         tail=re.search(r'(\d{4})$',card['name']).group(1) if card and re.search(r'(\d{4})$',card['name']) else '0826'
         number='SIM-0000-0000-'+tail
-        return {'message':f'模拟卡号：{number}\n模拟开户行：泊岸演示银行 · 数字支行\n仅为比赛沙箱资料，不可用于真实收付款。','card_number':number,'branch':'泊岸演示银行 · 数字支行'}
+        return {'message':f'模拟卡号：{number}\n模拟开户行：泊岸演示银行 · 数字支行\n仅为本地沙箱资料，不可用于真实收付款。','card_number':number,'branch':'泊岸演示银行 · 数字支行'}
 
     def validate_statement_range(self,start,end):
         try:
