@@ -1,0 +1,12 @@
+{
+  "version":"conversation-p0-reserve-v1",
+  "policy":"在首轮留出集审阅后冻结的新表达组合，首次运行结果保留；后续重跑仅称回归。",
+  "holdout":[
+    {"id":"R01","setup":"wealth","turns":[{"input":"能说说安心现金为啥被选中么","topic":"wealth_explanation","contains":"安心现金"},{"input":"跟成长优选有啥差别","topic":"wealth_explanation","contains":"成长优选"}]},
+    {"id":"R02","setup":"wealth","turns":[{"input":"这款什么时候能用钱？","topic":"wealth_explanation","contains":"哪一款"},{"input":"稳享30天","topic":"wealth_explanation","contains":"稳享30天"}]},
+    {"id":"R03","setup":"wealth","turns":[{"input":"我先看看余额再说","topic":"balance"},{"input":"回到刚才的闲钱安排","preferences":{"budget_fen":2000000,"days":90}}]},
+    {"id":"R04","setup":"analysis_clarify","turns":[{"input":"先看消费方面吧","report":true}]},
+    {"id":"R05","setup":"wealth","turns":[{"input":"不想被锁着，灵活点吧","preferences":{"liquidity":"flexible"}},{"input":"为什么不是成长优选？","topic":"wealth_explanation","contains":"最低持有期"}]},
+    {"id":"R06","setup":"wealth","turns":[{"input":"这个预算太高了，少放一点","contains":"多少"},{"input":"四千元即可","preferences":{"budget_fen":400000,"days":90}}]}
+  ]
+}

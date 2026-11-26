@@ -1,0 +1,840 @@
+/* Poan / Quiet finance. Presentation only; preserves all business controls. */
+@media(min-width:700px){
+  #assistant-focus-dialog #bank-assistant{grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto;grid-template-areas:'head head' 'note note' 'starters starters' 'tasks tasks' 'conversation plan' 'progress progress' 'composer composer'}
+  #assistant-focus-dialog #assistant-tasks{grid-area:tasks}
+}
+.wealth-picker{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.wealth-picker button{flex:1;min-width:66px;padding:8px;font-size:12px}
+#wealth-order-dialog{width:min(480px,calc(100% - 32px));max-height:85dvh;overflow:auto;border:1px solid var(--line);border-radius:18px;padding:24px}
+#wealth-order-dialog label{display:block;margin:14px 0}#wealth-order-dialog input,#wealth-order-dialog select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;box-sizing:border-box;margin-top:6px;font:inherit}
+#wealth-order-dialog p{line-height:1.7;font-size:12px}.wealth-order-error{color:#525252}
+#bank-assistant #messages{min-height:0;flex:1 1 100px;overflow:auto}
+#bank-assistant #chat-form{flex-shrink:0}
+#assistant-tasks{flex-shrink:0;margin:8px 16px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#f3f3f3;font-size:12px}
+.assistant-task-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.assistant-task-head button{padding:2px 4px;font-size:11px}
+#assistant-tasks p{margin:5px 0;font-size:11px}.assistant-task-steps{list-style:none;margin:6px 0;padding:0;max-height:96px;overflow:auto;overflow-wrap:anywhere}
+.assistant-task-steps li{padding:3px 0;color:var(--muted)}.assistant-task-steps [aria-current=step]{color:var(--ink);font-weight:600}
+.assistant-task-actions{display:flex;gap:8px;flex-wrap:wrap}.assistant-task-actions button{font-size:11px;padding:6px 9px;min-height:30px}
+#assistant-tasks select{max-width:100%;font-size:11px;margin-top:6px}
+.transfer-image{padding:16px;border:1px solid var(--line);border-radius:14px;margin-bottom:20px;background:var(--soft)}
+.transfer-image h3{margin:0 0 8px}.transfer-image input,.transfer-image select{width:100%;min-width:0}
+.transfer-image label{display:block;margin:10px 0}.image-upload input{margin-top:8px}
+.transfer-image input:not([type=file]):not([type=checkbox]),.transfer-image select{box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#ffffff;color:var(--ink);font:inherit;margin-top:5px}
+#transfer-image-review[hidden]{display:none}#transfer-image-preview{display:block;max-width:100%;max-height:220px;object-fit:contain;margin:12px auto}
+#image-raw{white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto;font-size:12px}
+.transfer-image .image-check{display:flex;gap:8px;align-items:flex-start}.transfer-image .image-check input{width:auto;flex:none;margin-top:4px}
+#transfer-image-status{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.page-heading .eyebrow,#page-subtitle,.trust-strip{display:none}
+.sidebar .workspace-label{height:28px;margin:0}
+.sidebar .side-note{padding:0}
+#voice-status:empty,#voice-preview:empty{display:none}
+#voice-live:has(#voice-status:empty):has(#voice-preview:empty){display:none}
+:root{--bg:#f5f5f5;--panel:#ffffff;--ink:#242424;--muted:#737373;--line:#e4e4e4;--teal:#4f4f4f;--dark:#292929;--soft:#eeeeee;--shadow:0 8px 32px #29292908;--lime:#eaeaea}
+body{background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button{transition:background .18s,border-color .18s,transform .18s}button:hover{filter:none}button:disabled{cursor:not-allowed}
+button:focus-visible,a:focus-visible{outline:3px solid #818181;outline-offset:4px}
+body>.sidebar{width:208px;padding:32px 18px;background:#fafafa;border-right:1px solid var(--line);z-index:30}
+.brand{gap:10px;font-size:24px;letter-spacing:2px;padding:0 12px}.brand-mark{width:40px;height:40px;border-radius:50%;font-size:23px;background:var(--dark);color:var(--lime)}
+.brand small{font-size:8px;letter-spacing:1.5px;color:#777777;margin-top:2px}
+.workspace-label{margin:48px 14px 18px;font-size:10px;color:#868686;letter-spacing:1.6px}
+.sidebar nav{gap:8px}.sidebar .nav{padding:13px 14px;border-radius:12px;color:#6d6d6d;min-height:48px;gap:12px}
+.sidebar .nav .nav-label{font-size:13px;font-weight:500}.sidebar .nav .nav-icon{width:20px;height:20px;flex-basis:20px}
+.sidebar .nav:hover{background:#efefef;color:var(--ink)}.sidebar .nav.active{background:var(--dark);color:#f3f3f3}.sidebar .nav.active .nav-icon{color:var(--lime)}
+.side-note{padding:24px 12px;font-size:11px;color:#6b6b6b}.side-note p{color:#888888;font-size:11px}.version{font-size:8px}.live-dot{background:#8a8a8a}
+.profile{padding:22px 8px 0;gap:10px;font-size:12px}.profile small{font-size:10px;color:#797979}.avatar{background:#ebebeb;color:#5b5b5b}
+body>main{margin-left:208px;padding:0 36px 24px;max-width:1800px}
+main>header{height:74px;border-color:var(--line);font-size:12px}.breadcrumb span{color:#a8a8a8}.breadcrumb b{color:#545454}
+.environment{border:1px solid #e0e0e0;background:transparent;color:#636363;font-size:10px;padding:5px 10px;border-radius:20px}
+.account-toolbar{margin-top:14px;font-size:11px;color:#757575}.account-toolbar button{border-radius:20px;padding:7px 12px;background:transparent;font-size:11px;color:#5f5f5f}
+.page-heading{margin:30px 0 28px;align-items:flex-end}.eyebrow{font-size:9px;font-weight:600;letter-spacing:2.4px;color:#7a7a7a;margin-bottom:12px}
+h1{font-size:clamp(28px,2.65vw,42px);line-height:1.3;letter-spacing:-1.2px;font-weight:600;margin:0 0 12px}
+.page-heading p{font-size:13px;color:#787878;line-height:1.8}.date{font-size:11px;color:#808080;white-space:nowrap;padding-bottom:4px}
+.workspace{grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}.content-column{min-width:0}
+.balance-card{background:#2b2b2b;border:1px solid #2b2b2b;border-radius:22px;min-height:228px;padding:27px 30px;isolation:isolate}
+.balance-card:after{width:230px;height:230px;right:-64px;top:33px;border:1px solid #aeaeae40;box-shadow:0 0 0 30px #aeaeae09,0 0 0 60px #aeaeae06;z-index:-1}
+.balance-top{font-size:12px;color:#c8c8c8}.card-logo{font-size:10px;color:#eaeaea;letter-spacing:2.5px}
+.balance{font-size:clamp(34px,3.3vw,56px);font-weight:500;letter-spacing:-1.7px;line-height:1.2;margin:29px 0 23px;font-variant-numeric:tabular-nums;color:#f6f6f6}
+.balance-bottom{font-size:11px;color:#bbbbbb}.balance-bottom b{letter-spacing:1px}.balance-bottom>span:last-child{font-size:10px;color:#c8c8c8}
+#reserve-note{margin:10px 5px 0;font-size:11px;color:#757575}
+.stats{margin-top:22px;padding:8px 0 23px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;gap:0}
+.stat{padding:0 20px;border-color:#dfdfdf}.stat:first-child{padding-left:4px}.stat:last-child{padding-right:0}
+.stat>span{font-size:11px;color:#7c7c7c}.stat strong{font-size:23px;letter-spacing:-.6px;font-weight:550;margin:8px 0 5px}.stat strong.safe-text{font-size:20px;color:#606060}.stat small{display:block;font-size:10px;line-height:1.6;color:#767676}
+.section-heading{margin:26px 0 14px;align-items:center}h2,.section-heading h2{font-size:16px;font-weight:600;letter-spacing:-.2px}.section-heading>span{font-size:11px;color:#808080}
+.actions{gap:12px}.actions button{padding:20px 16px;border-radius:16px;border:1px solid #e3e3e3;background:#ffffff;min-height:145px;transition:transform .18s,border-color .18s}
+.actions button:hover{transform:translateY(-3px);border-color:#a5a5a5;background:#fefefe}.action-icon{width:38px;height:38px;border-radius:50%;background:#f0f0f0;color:#4e4e4e;font-size:23px;margin-bottom:18px}
+.actions button:first-child .action-icon{background:var(--lime);color:#3d3d3d}.actions b{font-size:14px;font-weight:600;letter-spacing:0}.actions small{display:block;font-size:10px;line-height:1.6;margin-top:4px;color:#767676}.arrow{font-size:17px;color:#919191;top:23px;right:17px}
+.panel,.product,.task-card{border:1px solid var(--line);border-radius:16px;background:#ffffff;box-shadow:none}.padded{padding:24px}
+.transaction{padding:18px 20px;border-color:#efefef;gap:14px}.transaction-icon{width:38px;height:38px;color:#626262;background:#f2f2f2;border-radius:12px;font-size:18px}
+.transaction-info b{font-size:13px;font-weight:550}.transaction-info small{font-size:11px;color:#818181}.transaction-amount{font-size:14px;font-weight:500;letter-spacing:-.2px}.transaction-amount small{font-size:10px}.income{color:#5b5b5b}
+.trust-strip{gap:18px;font-size:10px;color:#727272;flex-wrap:wrap;justify-content:flex-start;margin:20px 4px 28px}
+.text-button{color:#5a5a5a;font-size:12px}.primary{background:#383838;color:#ffffff;border-radius:10px;padding:11px 17px;font-size:12px;min-height:42px}.primary:hover{background:#4f4f4f}
+.secondary{background:#ffffff;color:#545454;border-color:#dcdcdc;border-radius:10px;font-size:12px;padding:10px 14px;min-height:40px}.secondary:hover{background:#f2f2f2;border-color:#c2c2c2}
+.notice{background:#f6f6f6;color:#6a6a6a;border:1px solid #e3e3e3;border-radius:12px;padding:14px 17px;font-size:12px;line-height:1.8}
+.muted{font-size:11px;color:#787878}.product{padding:22px;margin:12px 0}.product h3{font-size:15px}.product p{font-size:12px;color:#7c7c7c;line-height:1.8}.product-bottom{font-size:12px;gap:12px}.product-top{gap:10px;flex-wrap:wrap}
+label{font-size:12px;color:#5c5c5c}input,select{accent-color:#5b5b5b}select{border-color:#dddddd;border-radius:9px;padding:11px;font-size:12px}
+.tool-grid{gap:10px}.tool-grid button{text-align:left;padding:14px 16px;border-radius:12px;min-height:50px}.service-groups{gap:16px}.task-card{font-size:12px;padding:22px}.task-card small{font-size:10px}.report-controls input{font-size:12px;padding:10px;border-radius:8px;max-width:170px}
+.badge{border-radius:6px;padding:4px 9px;font-size:10px!important}.policy p{font-size:12px}.policy b{font-size:14px}.audit-entry{padding:16px;border-radius:12px;font-size:12px}.chart-row{font-size:12px;grid-template-columns:56px 1fr 98px}
+footer{padding:22px 0;margin-top:28px;font-size:10px;color:#858585;border-color:var(--line)}
+/* Calm, readable conversation surface. Status colours remain semantic. */
+#bank-assistant{border:1px solid #e3e3e3;border-radius:22px;background:#fafafa;box-shadow:0 8px 30px #35353506;height:min(760px,calc(100dvh - 320px));min-height:520px;max-height:820px;top:20px}
+#bank-assistant .agent-head{background:#ffffff;color:#2d2d2d;border-bottom:1px solid #eaeaea;padding:20px 18px;gap:10px}
+#bank-assistant .agent-head h2{color:#313131;font-size:17px;letter-spacing:0}
+#bank-assistant .agent-head>div>span{font-size:10px;color:#808080;max-width:190px;overflow-wrap:anywhere}
+#bank-assistant .agent-icon{background:var(--lime);color:#484848;border:0;border-radius:13px;width:38px;height:38px}
+#bank-assistant .agent-head button{color:#656565;font-size:11px}.agent-head #handoff{opacity:1}#bank-assistant .agent-head #assistant-focus{border:1px solid #e3e3e3;border-radius:8px}
+#bank-assistant .agent-disclaimer{background:#f4f4f4;color:#6d6d6d;border-color:#e8e8e8;padding:10px 18px;font-size:10px}
+.assistant-starters{padding:14px 16px 4px;gap:7px}.assistant-starters button{border-color:#e3e3e3;color:#6a6a6a;font-size:11px;padding:6px 12px;background:#ffffff}
+#bank-assistant .messages{padding:18px 16px;scrollbar-color:#cacaca transparent}
+#bank-assistant .message{color:#3e3e3e;margin-bottom:20px}#bank-assistant .message-label{font-size:10px;color:#848484;letter-spacing:0}#bank-assistant .assistant-avatar{background:#eeeeee;color:#646464;border-radius:50%}
+#bank-assistant .answer-body{background:#ffffff;border-color:#e7e7e7;border-radius:4px 16px 16px 16px;padding:14px;box-shadow:none}
+#bank-assistant .answer-heading{color:#515151;font-size:12px}#bank-assistant .message p{font-size:13px;line-height:1.85}#bank-assistant .message.user .answer-body{background:#eeeeee;border-color:#e6e6e6;color:#424242;border-radius:16px 4px 16px 16px}
+.answer-list>li+li{border-color:#efefef}.answer-list>li::marker{color:#959595}#bank-assistant .answer-amount{color:#585858}#bank-assistant .answer-reference{color:#6e6e6e}
+#bank-assistant #chat-form{padding:14px;background:#ffffff;border-color:#e8e8e8}#bank-assistant .input-wrap{border-color:#e0e0e0;background:#fafafa;border-radius:14px;box-shadow:none}#bank-assistant .input-wrap:focus-within{border-color:#a2a2a2;box-shadow:0 0 0 3px #d5d5d51c}
+#bank-assistant textarea{font-size:13px;color:#404040;min-height:58px}#bank-assistant textarea::placeholder{color:#919191}#bank-assistant #send{background:#373737;color:var(--lime);border-radius:11px;width:38px;height:38px}
+#bank-assistant #voice-open{background:#f1f1f1;color:#585858;border:1px solid #e2e2e2;border-radius:10px;padding:8px 12px;min-height:40px;font-size:11px}#bank-assistant #voice-open.listening{background:#545454;color:#ffffff}
+#bank-assistant .input-foot{gap:6px;font-size:10px;color:#7e7e7e}#voice-live{color:#828282;font-size:10px;padding:0 4px}#voice-status{line-height:1.6}#voice-preview{background:#f1f1f1;color:#454545;border-radius:8px;padding:5px}
+#bank-assistant .plan-card{background:#fefefe;border-color:#d7d7d7;border-radius:16px}#bank-assistant .plan-card h3{color:#434343}#bank-assistant .plan-card .primary{background:#424242}#bank-assistant .dag{background:#f5f5f5;border-color:#e4e4e4}
+#assistant-focus-dialog{border-radius:22px;background:#fafafa}#assistant-focus-dialog #bank-assistant{height:100%;min-height:0;max-height:none;top:auto}
+#assistant-launcher{background:#383838;color:#efefef;border-radius:28px;box-shadow:0 6px 24px #2f2f2f20;font-size:13px}
+.transfer-dialog-head{background:#323232}.transfer-dialog-head h2{letter-spacing:-.5px}.transfer-progress{background:#efefef}.transfer-review{background:#f7f7f7;border-color:#e3e3e3}.transfer-gate{background:#ededed}.transfer-estimate{background:#f1f1f1}
+.toast{z-index:100;background:#373737;border-radius:12px}
+@media(min-width:1500px){body>main{padding:0 48px 28px}.workspace{grid-template-columns:minmax(0,1fr) 410px;gap:36px}.balance-card{min-height:250px;padding:32px}.balance{font-size:58px}.actions button{min-height:155px;padding:24px}.transaction{padding:20px 24px}}
+@media(min-width:931px) and (max-width:1150px){body>.sidebar{width:180px;padding:28px 12px}body>main{margin-left:180px;padding:0 24px 24px}.workspace{grid-template-columns:minmax(0,1fr) 320px;gap:20px}.balance-card{padding:23px}.balance{font-size:36px}.stat{padding:0 12px}.stat strong{font-size:20px}.actions button{padding:16px 12px}.actions small{font-size:10px}#bank-assistant .agent-head{padding:16px 14px}}
+@media(max-width:930px){body>.sidebar{width:100px;padding:26px 10px}.brand{padding:0}.sidebar .nav{padding:13px 3px;gap:7px}.sidebar .nav .nav-label{font-size:11px}body>main{margin-left:100px;padding:0 26px 80px}.workspace{grid-template-columns:minmax(0,1fr)}h1{font-size:34px}.balance{font-size:46px}.balance-card{min-height:240px}#assistant-launcher{bottom:20px}body.assistant-open .workspace>#bank-assistant{inset:16px 16px 86px auto;max-height:none;width:min(470px,calc(100% - 32px));height:auto;box-shadow:0 20px 90px #2c2c2c33}#bank-assistant .agent-head{padding:16px}.date{display:none}}
+@media(max-width:520px){
+  body>.sidebar{position:static;width:100%;padding:20px 20px 12px;display:flex;align-items:flex-start;background:var(--bg);border:0;gap:0}
+  .brand{justify-content:flex-start;font-size:22px}.brand>span:last-child{display:block}.brand-mark{width:34px;height:34px;font-size:21px}.brand small{font-size:7px}
+  .sidebar nav{position:fixed;bottom:0;left:0;right:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 6px calc(8px + env(safe-area-inset-bottom));margin:0;background:#fbfbfbf5;backdrop-filter:blur(16px);border-top:1px solid #e1e1e1;gap:2px;z-index:60}
+  .sidebar .nav{min-height:56px;border-radius:12px;padding:7px 2px;gap:4px;flex-direction:column}.sidebar .nav .nav-label{font-size:10px}.sidebar .nav .nav-icon{width:20px;height:20px}.sidebar .nav.active{background:#eaeaea;color:#424242}.sidebar .nav.active .nav-icon{color:#4e4e4e}
+  body>main{margin-left:0;padding:0 20px 100px}main>header{height:44px;font-size:10px}.environment{font-size:9px;padding:4px 8px}.breadcrumb span{margin:0 8px}.account-toolbar{margin-top:12px;gap:5px}.account-toolbar button{padding:6px 9px;font-size:10px;min-height:34px}
+  .page-heading{margin:24px 0 22px}.eyebrow{font-size:8px;letter-spacing:2px;margin-bottom:10px}h1{font-size:29px;letter-spacing:-.8px;line-height:1.35;margin-bottom:9px}.page-heading p{font-size:11px;max-width:290px}
+  .balance-card{min-height:213px;padding:24px;border-radius:20px}.balance{font-size:39px;letter-spacing:-1.5px;margin:27px 0 22px}.balance-top{font-size:11px}.balance-bottom{font-size:10px}.card-logo{font-size:9px}#reserve-note{font-size:10px;line-height:1.8}
+  .stats{margin-top:20px;padding-bottom:20px}.stat{padding:0 11px}.stat>span{font-size:10px}.stat strong{font-size:18px}.stat strong.safe-text{font-size:17px}.stat small{font-size:9px}.section-heading{margin-top:25px}.section-heading h2{font-size:15px}.section-heading>span{font-size:10px}
+  .actions{gap:8px}.actions button{padding:15px 11px;min-height:145px;border-radius:14px}.action-icon{width:32px;height:32px;font-size:20px;margin-bottom:19px}.actions b{font-size:12px}.actions small{font-size:9px;line-height:1.7}.arrow{font-size:14px;top:20px;right:11px}
+  .transaction{padding:16px 14px;gap:10px}.transaction-info b{font-size:12px}.transaction-info small{font-size:10px}.transaction-amount{font-size:12px}.transaction-icon{width:32px;height:32px;font-size:16px}.trust-strip{gap:8px 14px;font-size:9px}
+  .padded,.product,.task-card{padding:18px}.tool-grid{grid-template-columns:1fr 1fr}.tool-grid button{font-size:11px;padding:12px;line-height:1.6}.product-bottom{flex-wrap:wrap}.chart-row{grid-template-columns:48px 1fr 82px;gap:8px;font-size:11px}.report-controls input{max-width:140px}.plan-buttons{flex-wrap:wrap}
+  #assistant-launcher{right:18px;bottom:calc(88px + env(safe-area-inset-bottom));padding:12px 18px;font-size:12px;z-index:50}body.assistant-open .workspace>#bank-assistant{inset:12px 12px calc(88px + env(safe-area-inset-bottom)) 12px;width:auto;border-radius:20px}
+  #bank-assistant .agent-head{padding:14px 12px}#bank-assistant .agent-head h2{font-size:16px}#bank-assistant .agent-disclaimer{padding:9px 12px;font-size:10px}#bank-assistant .messages{min-height:50px;padding:14px 12px}#bank-assistant #chat-form{padding:12px}#bank-assistant textarea{min-height:48px}#bank-assistant .input-foot{font-size:9px}#voice-status{font-size:9px}#bank-assistant .answer-body{padding:12px}
+  footer{font-size:9px;padding-bottom:20px}#assistant-focus-dialog{width:calc(100% - 24px)}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}.actions button:hover{transform:none}#bank-assistant .messages{scroll-behavior:auto}}
+@media(max-width:930px){body.assistant-open .workspace>#bank-assistant{min-height:0}}
+@media(max-width:930px){body.assistant-open #assistant-launcher{visibility:hidden}}
+.subscription-choices{margin-top:18px;padding-top:16px;border-top:1px solid #e1e1e1}
+.subscription-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #e7e7e7}
+.subscription-choice>div{min-width:0}.subscription-choice strong,.subscription-choice small{display:block;overflow-wrap:anywhere}.subscription-choice small{margin-top:5px;color:#6d6d6d}.subscription-choice button{flex-shrink:0}.subscription-choice button:disabled{opacity:.5;cursor:default}
+.workflow-cancel-picker{margin-top:14px;display:grid;gap:10px}
+.workflow-cancel-picker fieldset{border:0;padding:0;min-width:0}
+.workflow-cancel-picker legend{font-weight:600;margin-bottom:8px}
+.workflow-cancel-option{display:flex;align-items:flex-start;gap:10px;padding:12px;margin:6px 0;border:1px solid #e1e1e1;border-radius:12px;cursor:pointer;background:#fbfbfb}
+.workflow-cancel-option:has(input:checked){border-color:#6f6f6f;background:#efefef}
+.workflow-cancel-option input{width:auto;flex-shrink:0;margin:4px 0}
+.workflow-cancel-option span{min-width:0}.workflow-cancel-option strong,.workflow-cancel-option small{display:block;overflow-wrap:anywhere}.workflow-cancel-option small{margin-top:6px;color:#6d6d6d}
+.workflow-cancel-picker button:disabled{opacity:.5;cursor:default}
+.recipient-picker{margin-top:14px;padding:14px;border:1px solid #e1e1e1;border-radius:14px;background:#fbfbfb}
+.recipient-list{display:grid;gap:8px;margin-bottom:14px}.recipient-list button{text-align:left;white-space:normal;overflow-wrap:anywhere}
+.recipient-picker form{display:grid;gap:10px;margin-top:12px}.recipient-picker label{display:grid;gap:6px}.recipient-picker input{width:100%;min-width:0;box-sizing:border-box}.recipient-error{color:#4a4a4a}
+/* Compact overview only; keep other views and transaction controls unchanged. */
+body:has(#overview-view:not(.hidden)) main>header{height:54px}
+body:has(#overview-view:not(.hidden)) .account-toolbar{margin-top:8px}
+body:has(#overview-view:not(.hidden)) .page-heading{margin:16px 0}
+body:has(#overview-view:not(.hidden)) .page-heading .eyebrow,
+body:has(#overview-view:not(.hidden)) #page-subtitle{display:none}
+body:has(#overview-view:not(.hidden)) h1{font-size:28px;letter-spacing:-.5px;margin:0}
+#overview-view .balance-card{min-height:0;padding:20px 24px;border-radius:18px}
+#overview-view .balance{font-size:clamp(34px,3.1vw,48px);margin:16px 0 12px}
+#overview-view .balance-card:after{top:-20px;width:180px;height:180px}
+#overview-view #reserve-note{margin:7px 2px 0}
+#overview-view .stats{margin-top:14px;padding:4px 0 14px}
+#overview-view .stat strong{margin:5px 0 3px;font-size:21px}
+#overview-view .section-heading{margin:18px 0 10px}
+#overview-view .actions{gap:10px}
+#overview-view .actions button{min-height:82px;padding:14px 12px}
+#overview-view .action-icon{width:30px;height:30px;font-size:20px;margin-bottom:8px}
+#overview-view .actions small,#overview-view .actions .arrow{display:none}
+#overview-view .transaction{padding:12px 16px;gap:10px}
+#overview-view .transaction-icon{width:32px;height:32px;font-size:16px}
+#overview-view .trust-strip{margin:12px 2px 0;gap:8px 14px}
+body:has(#overview-view:not(.hidden)) footer{margin-top:16px;padding:14px 0}
+@media(max-width:520px){
+  body:has(#overview-view:not(.hidden))>.sidebar{padding-top:14px;padding-bottom:6px}
+  body:has(#overview-view:not(.hidden)) main>header{height:36px}
+  body:has(#overview-view:not(.hidden)) .page-heading{margin:12px 0}
+  body:has(#overview-view:not(.hidden)) h1{font-size:23px}
+  #overview-view .balance-card{padding:18px 20px;border-radius:16px}
+  #overview-view .balance{font-size:36px;margin:14px 0 10px}
+  #overview-view .stats{margin-top:12px;padding-bottom:12px}
+  #overview-view .stat{padding:0 8px}#overview-view .stat:first-child{padding-left:0}
+  #overview-view .stat strong{font-size:17px}
+  #overview-view .actions{gap:8px}#overview-view .actions button{padding:12px 10px;min-height:80px}
+  #overview-view .section-heading{margin-top:16px}
+}
+.review-options{margin-top:12px;padding:12px;border:1px solid #dfdfdf;border-radius:12px;background:#f4f4f4;display:flex;flex-wrap:wrap;gap:8px}
+.review-options>p{flex-basis:100%;margin:0;overflow-wrap:anywhere}
+.review-options .secondary{min-height:40px;font-size:12px}
+#existing-workflow-dialog{width:min(560px,calc(100vw - 32px));max-height:85dvh;overflow:auto;box-sizing:border-box;padding:24px;border:1px solid #e1e1e1;border-radius:18px;background:#fbfbfb;color:#383838}
+#existing-workflow-dialog::backdrop{background:#1d1d1d66}
+#existing-workflow-dialog h2{margin:0 0 12px}#existing-workflow-dialog p,#existing-workflow-dialog li{font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+#existing-workflow-dialog #plan-container{max-height:none;padding:0;overflow:visible}#existing-workflow-dialog>button{margin:10px 8px 0 0}
+#review-dialog{width:min(560px,calc(100vw - 24px));max-height:88dvh;overflow:auto;box-sizing:border-box;padding:20px;border:1px solid #e1e1e1;border-radius:18px;background:#fbfbfb;color:#383838}
+#review-dialog::backdrop{background:#1d1d1d77}
+#review-dialog>h2{display:inline-block;margin:0 12px 16px 0;font-size:18px}
+#review-dialog #plan-container{max-height:none;padding:0;overflow:visible}
+#review-dialog .plan-card{margin:10px 0 0}#review-dialog .plan-buttons{display:flex;flex-wrap:wrap;gap:8px}
+#review-dialog .edit-plan{display:grid;gap:12px}#review-dialog input,#review-dialog select{max-width:100%;box-sizing:border-box}
+/* Reference-inspired welcome layout, retaining Poan's sage and ivory palette. */
+#bank-assistant .assistant-starters{display:block;padding:16px;min-height:0;overflow:auto;flex-shrink:1;background:linear-gradient(145deg,#ededed 0%,#f5f5f5 60%,#ffffff 100%)}
+.assistant-greeting{display:flex;align-items:center;gap:18px;padding:4px 4px 20px}.assistant-greeting>div>span{font-size:20px;color:#5b5b5b}.assistant-greeting h3{font-size:24px;letter-spacing:-1px;margin:3px 0;color:#363636}.assistant-greeting h3 span{color:#8d8d8d}
+.poan-orb{width:60px;height:60px;border-radius:48% 52% 50% 45%;background:radial-gradient(circle at 28% 22%,#fbfbfb,#dcdcdc 40%,#9a9a9a 80%);box-shadow:inset 2px 3px 8px #ffffff99,0 6px 18px #7e7e7e1c;display:flex;align-items:center;justify-content:center;gap:12px;flex-shrink:0}.poan-orb i{width:4px;height:11px;background:#454545;border-radius:5px}
+#bank-assistant .assistant-quick-services{display:flex;gap:4px;padding:12px 4px;border:1px solid #ffffff;border-radius:16px;background:#ffffff8c;overflow-x:auto;scrollbar-width:thin}
+#bank-assistant .assistant-quick-services button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;flex:0 0 70px;min-height:64px;padding:5px 2px;background:none;border:0;border-radius:10px;color:#444444;font-size:11px;white-space:nowrap}
+#bank-assistant .assistant-quick-services button>span{font-size:25px;line-height:1.1;font-weight:400}#bank-assistant .assistant-quick-services b{font-weight:500}
+#bank-assistant .assistant-welcome{margin-top:16px;padding:16px 12px;border:1px solid #ffffff;border-radius:18px;background:#ffffff91;box-shadow:0 8px 24px #4d4d4d05}
+#bank-assistant .assistant-welcome h3{font-size:16px;font-weight:500;letter-spacing:-.3px;margin:0 0 16px;color:#373737}.assistant-welcome h3>span{color:#a2a2a2}
+#bank-assistant .assistant-welcome button{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;margin:9px 0 0;padding:13px 14px;border-radius:13px;border:1px solid #e8e8e8;background:#ffffff;box-shadow:0 3px 8px #37373703;color:#393939}
+#bank-assistant .assistant-welcome b{font-size:14px;font-weight:600}.assistant-welcome small{display:block;margin-top:4px;font-size:10px;color:#8e8e8e}.welcome-arrow{font-size:19px;color:#9e9e9e}#bank-assistant .assistant-welcome button:hover{border-color:#b4b4b4;background:#fbfbfb}
+#bank-assistant .assistant-home-toggle{display:block;margin:10px auto 0;padding:4px 12px;background:transparent;border:0;color:#828282;font-size:10px}
+#bank-assistant:not(.assistant-home) .assistant-greeting,#bank-assistant:not(.assistant-home) .assistant-welcome{display:none}
+#bank-assistant:not(.assistant-home) .assistant-starters{padding:8px 14px;flex-shrink:0}#bank-assistant:not(.assistant-home) .assistant-quick-services{padding:2px}#bank-assistant:not(.assistant-home) .assistant-quick-services button{min-height:42px;gap:3px}#bank-assistant:not(.assistant-home) .assistant-quick-services button>span{font-size:17px}
+#bank-assistant.assistant-home #messages{display:none}#bank-assistant.assistant-home #assistant-tasks{display:none}#bank-assistant.assistant-home .assistant-starters{flex:1 1 auto}
+@media(min-width:700px){#assistant-focus-dialog #bank-assistant.assistant-home{grid-template-rows:auto auto minmax(0,1fr) auto auto;grid-template-areas:'head head' 'note note' 'starters starters' 'progress progress' 'composer composer'}#assistant-focus-dialog .assistant-starters{padding:24px 40px}#assistant-focus-dialog .assistant-greeting{padding:8px 0 24px}#assistant-focus-dialog .assistant-greeting h3{font-size:30px}#assistant-focus-dialog .assistant-quick-services button{flex:1;min-width:90px}#assistant-focus-dialog .assistant-welcome{padding:24px}#assistant-focus-dialog .assistant-welcome h3{font-size:23px}#assistant-focus-dialog .assistant-welcome button{padding:18px 20px}#assistant-focus-dialog .assistant-welcome b{font-size:17px}#assistant-focus-dialog .assistant-welcome small{font-size:12px}}
+@media(max-height:850px){
+  #bank-assistant.assistant-home .assistant-starters,#assistant-focus-dialog #bank-assistant.assistant-home .assistant-starters{padding:12px 20px}
+  #bank-assistant .assistant-greeting,#assistant-focus-dialog .assistant-greeting{padding:0 0 10px;gap:14px}
+  #bank-assistant .poan-orb{width:46px;height:46px}#bank-assistant .assistant-greeting>div>span{font-size:15px}#assistant-focus-dialog .assistant-greeting h3,#bank-assistant .assistant-greeting h3{font-size:22px}
+  #bank-assistant .assistant-quick-services{padding:6px 4px}#bank-assistant .assistant-quick-services button,#assistant-focus-dialog .assistant-quick-services button{min-height:46px;gap:5px}#bank-assistant .assistant-quick-services button>span{font-size:21px}
+  #bank-assistant .assistant-welcome,#assistant-focus-dialog .assistant-welcome{margin-top:10px;padding:12px}
+  #bank-assistant .assistant-welcome h3,#assistant-focus-dialog .assistant-welcome h3{font-size:17px;margin-bottom:9px}
+  #bank-assistant .assistant-welcome button,#assistant-focus-dialog .assistant-welcome button{padding:10px 14px;margin-top:7px}#bank-assistant .assistant-welcome b,#assistant-focus-dialog .assistant-welcome b{font-size:14px}#bank-assistant .assistant-welcome small{display:none}
+}
+#bank-assistant .agent-head{padding-top:12px;padding-bottom:12px}
+#gold-dialog{width:min(460px,92vw);padding:28px;border:1px solid #d6d6d6;border-radius:20px;background:linear-gradient(145deg,#fdfdfd,#f4f4f4);max-height:90dvh;overflow:auto}#gold-dialog h2{font-size:26px;margin:8px 0}#gold-dialog p{font-size:12px;line-height:1.8}.gold-eyebrow{font-size:10px;letter-spacing:2px;color:#828282}.gold-summary{padding:22px;background:#e6e6e6;border-radius:14px;margin:20px 0;color:#555555}.gold-summary h3{font-size:30px;margin:10px 0}.gold-summary small{font-size:11px}.gold-summary>span{font-size:12px}
+.assessment-page{max-width:720px;margin:0 auto;padding-bottom:24px}.assessment-page #assessment{display:grid;grid-template-columns:1fr;gap:24px}.assessment-page #assessment label{display:grid;gap:10px}.assessment-page select{width:100%}.assessment-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.assessment-summary h2{margin:0}.assessment-summary p{margin:8px 0 0}
+.assessment-page .risk-question{border:0;padding:0;margin:0;min-width:0}.risk-question legend{font-weight:600;line-height:1.7;margin-bottom:12px;padding:0}.risk-options{display:grid;gap:8px}.assessment-page #assessment .risk-option{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;min-height:48px;box-sizing:border-box;border:1px solid #e3e3e3;border-radius:12px;background:#ffffff;cursor:pointer;line-height:1.6}.assessment-page .risk-option input[type=radio]{width:18px;height:18px;flex:0 0 18px;margin:3px 0 0;accent-color:#4d4d4d}.risk-option:hover{border-color:#919191!important}.risk-option:has(input:checked){background:#f2f2f2!important;border-color:#4d4d4d!important;box-shadow:inset 0 0 0 1px #4d4d4d}.risk-option:has(input:focus-visible){outline:2px solid #4d4d4d;outline-offset:3px}.risk-option span{overflow-wrap:anywhere}
+.compact-services,.compact-task,.compact-answer-toggle{display:none}
+.workspace>#bank-assistant .assistant-starters,.workspace>#bank-assistant #assistant-tasks,.workspace>#bank-assistant>#plan-container,.workspace>#bank-assistant #handoff{display:none!important}
+.workspace>#bank-assistant .compact-services{display:block;flex-shrink:0;padding:18px 18px 8px;border-bottom:1px solid var(--line)}
+.compact-services>p{margin:0 0 12px;font-size:15px;color:#414141;font-weight:500}
+.compact-shortcuts{display:flex;gap:6px}.compact-shortcuts button{flex:1;padding:8px 5px;font-size:11px;white-space:nowrap;border-radius:20px;background:#f6f6f6}
+.compact-history{display:block;margin:8px 0 0 auto;font-size:10px;color:#818181}
+.workspace>#bank-assistant .compact-task:not(.hidden){display:block;flex-shrink:0;text-align:left;margin:12px 16px 0;padding:12px;border:1px solid #e1e1e1;border-radius:12px;background:#f3f3f3;color:#444444;font-size:12px;line-height:1.6}
+.workspace>#bank-assistant #messages{display:block!important;flex:1;min-height:100px;padding:16px;overflow:auto}
+.workspace>#bank-assistant #messages>.compact-older{display:none}
+.workspace>#bank-assistant .compact-foldable:not(.compact-answer-expanded)>.answer-body{max-height:150px;overflow:hidden;mask-image:linear-gradient(#000000 75%,transparent)}
+.workspace>#bank-assistant .compact-answer-toggle{display:inline-block;font-size:11px;margin-top:5px}
+.workspace>#bank-assistant .review-options{display:none}
+.workspace>#bank-assistant .agent-head{padding:14px 16px}.workspace>#bank-assistant .agent-disclaimer{font-size:10px;padding:6px 16px;background:transparent}
+.workspace>#bank-assistant #chat-form{flex-shrink:0;padding:12px 14px}.workspace>#bank-assistant #chat-input{min-height:30px;max-height:112px;resize:none}
+.workspace>#bank-assistant .message{margin-bottom:14px}.workspace>#bank-assistant .message-label{font-size:10px}.workspace>#bank-assistant .answer-body{font-size:13px;line-height:1.75}
+#assistant-focus-dialog .compact-services,#assistant-focus-dialog .compact-task,#assistant-focus-dialog .compact-answer-toggle{display:none!important}
+.wealth-guide-choices{display:grid;gap:10px;margin:20px 0}.wealth-guide-choices button{text-align:left;padding:14px}.wealth-guide-choices [aria-pressed=true]{border-color:#4d4d4d;background:#f1f1f1}#wealth-guide-toolbar{margin:16px 0}#wealth-guide-toolbar button{margin:4px;font-size:12px}.wealth-match{padding:12px 0 0;margin-top:14px;border-top:1px solid var(--line);font-size:12px;line-height:1.8}.wealth-match ul{padding-left:18px}.wealth-match label{display:flex;align-items:center;gap:6px}.wealth-match input{width:auto}#wealth-compare-dialog{max-width:720px;width:calc(100% - 32px)}#wealth-compare-dialog article{margin:12px 0}.wealth-product-note{white-space:pre-line;line-height:1.8}
+#wealth-guide-dialog,#wealth-compare-dialog,#deposit-info-dialog{border:1px solid #e5e5e5;border-radius:22px;padding:24px;background:#fafafa;color:#373737;max-height:85vh;overflow:auto;box-shadow:0 24px 80px #2c2c2c24;width:min(620px,calc(100% - 32px))}
+#wealth-guide-dialog::backdrop,#wealth-compare-dialog::backdrop,#deposit-info-dialog::backdrop{background:#29292955;backdrop-filter:blur(3px)}
+#wealth-guide-dialog h2,#wealth-compare-dialog h2,#deposit-info-dialog h2{margin:0 0 16px;font-size:22px}#wealth-guide-dialog form{display:grid;gap:14px}#wealth-guide-dialog label{display:grid;gap:10px}
+.recipient-list .recipient-bank-row{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:1px solid #e7e7e7;border-radius:16px;background:#f6f6f6;text-align:left}
+.recipient-bank-logo{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;border-radius:50%;background:#e9e9e9;color:#4d4d4d}.recipient-bank-logo svg{width:34px;height:34px}
+.recipient-bank-info{display:grid;gap:6px;flex:1}.recipient-bank-info b{font-size:15px}.recipient-bank-info small{font-size:12px;color:#7d7d7d}
+.transfer-amount-card{display:grid;gap:12px;padding:16px;background:#f8f8f8;border:1px solid #e5e5e5;border-radius:18px;margin-top:12px}.transfer-amount-card label{display:grid;gap:6px}.transfer-amount-card input{width:100%;box-sizing:border-box}
+#transfer-password-dialog{border:1px solid #e5e5e5;border-radius:22px;padding:24px;background:#fafafa;color:#373737;width:min(420px,calc(100% - 32px))}#transfer-password-dialog::backdrop{background:#29292955;backdrop-filter:blur(3px)}#transfer-password-dialog form{display:grid;gap:12px}#transfer-password-dialog input{font-size:24px;letter-spacing:10px;text-align:center;width:100%;box-sizing:border-box}
+.statement-options{display:grid;gap:12px;margin-top:12px;padding:14px;border:1px solid #e5e5e5;border-radius:16px;background:#f8f8f8}
+.statement-options fieldset{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0;min-width:0}.statement-options legend{font-weight:600;margin-bottom:8px}
+.statement-options fieldset label{display:flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid #e0e0e0;border-radius:12px;background:white;cursor:pointer}.statement-options fieldset label:has(input:checked){background:#e9e9e9;border-color:#797979;color:#3e3e3e}
+.statement-options input[type=radio]{width:auto;margin:0;accent-color:#5d5d5d}.statement-options .muted{font-size:12px;margin:0}.statement-options .statement-custom:not(.hidden){display:grid;gap:10px}.statement-custom label{display:grid;gap:6px}.statement-custom input{min-width:0;width:100%;box-sizing:border-box}.statement-options [role=alert]:empty{display:none}
+
+/* Monochrome surfaces; brand marks retain the original accent. */
+:root{--bg:#f6f6f6;--panel:#fff;--ink:#171717;--muted:#737373;--line:#e5e5e5;--teal:#202020;--dark:#171717;--soft:#f3f3f3;--lime:#e8e8e8}
+.brand-mark{background:#222c24;color:#def59b}
+#bank-assistant .agent-icon{background:#def59b;color:#3d4e2c}
+#bank-assistant .assistant-avatar{background:#f0f0f0;color:#555}
+#bank-assistant #send,#bank-assistant #voice-open,button.primary{background:#202020;color:#fff}
+#bank-assistant .input-wrap{background:#fff;border-color:#d8d8d8;box-shadow:none}
+#bank-assistant .input-wrap:focus-within{border-color:#555;box-shadow:0 0 0 3px #00000008}
+#bank-assistant .answer-amount{color:#171717}
+body.chat-home .workspace>#bank-assistant{background:#fff;border-color:#e8e8e8;box-shadow:none}
+body.chat-home .workspace>#bank-assistant .compact-services{order:0}
+body.chat-home .compact-shortcuts button{background:#f5f5f5;color:#404040;border-color:#e8e8e8}
+body.chat-home .compact-shortcuts button:hover{background:#eaeaea;color:#111}
+body.chat-home .workspace>#bank-assistant #messages:empty::before{content:'今天，想办理什么？';display:block;padding:clamp(28px,10vh,100px) 0 0;text-align:center;font-size:clamp(24px,4vw,36px);font-weight:500;letter-spacing:-.6px;color:#222}
+.shortcut-reset{display:block;margin:7px 0 0 auto;font-size:11px;color:#777;padding:2px 4px}
+body.chat-home .workspace>#bank-assistant .compact-services{border-top:1px solid #eee;padding-top:12px!important;padding-bottom:6px!important}
+body.chat-home .compact-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+body.chat-home .compact-shortcuts button{min-width:0;padding:8px 10px!important;min-height:38px!important}
+#assistant-focus-dialog .compact-services{display:block!important;padding:8px 16px;grid-area:shortcuts}
+#assistant-focus-dialog .compact-services>p,#assistant-focus-dialog .compact-history{display:none}
+@media(min-width:700px){#assistant-focus-dialog #bank-assistant{grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto auto;grid-template-areas:'head head' 'note note' 'starters starters' 'tasks tasks' 'conversation plan' 'progress progress' 'shortcuts shortcuts' 'composer composer'}}
+/* Conversation-first home. Business pages remain available on demand. */
+body.chat-home>.sidebar,body.chat-home>main>header,body.chat-home>main>.page-heading,
+body.chat-home>main>.account-toolbar,body.chat-home>main>footer,
+body.chat-home .workspace>.content-column,body.chat-home>#assistant-launcher{display:none!important}
+body.chat-home>main{margin:0!important;padding:24px!important;max-width:none;width:100%;box-sizing:border-box}
+body.chat-home .workspace{display:block;max-width:860px;margin:0 auto}
+body.chat-home .workspace>#bank-assistant{display:flex!important;position:relative!important;inset:auto!important;width:100%!important;height:calc(100dvh - 48px)!important;min-height:0;max-height:none!important;margin:0;box-shadow:0 14px 60px #35353508;z-index:auto}
+body.chat-home .workspace>#bank-assistant .agent-head{padding:16px 24px;border-bottom:0;background:transparent}
+body.chat-home .workspace>#bank-assistant .agent-head button,
+body.chat-home .workspace>#bank-assistant .compact-history,
+body.chat-home .workspace>#bank-assistant .compact-services>p{display:none!important}
+body.chat-home .workspace>#bank-assistant .agent-disclaimer{padding:0 24px 10px;border:0}
+body.chat-home .workspace>#bank-assistant .compact-services{padding:4px 24px 16px;border:0}
+body.chat-home .compact-shortcuts{gap:10px;flex-wrap:wrap}
+body.chat-home .compact-shortcuts button{flex:0 1 auto;padding:10px 18px;font-size:13px;min-height:44px}
+body.chat-home .workspace>#bank-assistant #messages{padding:20px 24px;min-height:0!important}
+body.chat-home .workspace>#bank-assistant #messages>.compact-older{display:block}
+body.chat-home .workspace>#bank-assistant #messages>.compact-older.user{display:flex}
+body.chat-home .workspace>#bank-assistant .compact-foldable:not(.compact-answer-expanded)>.answer-body{max-height:none;overflow:visible;mask-image:none}
+body.chat-home .workspace>#bank-assistant .compact-answer-toggle{display:none}
+body.chat-home .workspace>#bank-assistant .review-options{display:flex;flex-wrap:wrap}
+body.chat-home .workspace>#bank-assistant #chat-form{padding:16px 24px}
+body.chat-home #connection-error{max-width:860px;margin:0 auto 12px}
+@media(max-width:600px){body.chat-home>main{padding:0!important}body.chat-home .workspace>#bank-assistant{height:100dvh!important;border:0;border-radius:0}body.chat-home .workspace>#bank-assistant #messages,body.chat-home .workspace>#bank-assistant #chat-form{padding:14px 16px}body.chat-home .workspace>#bank-assistant .compact-services{padding:4px 16px 12px}}
+
+/* Quiet conversation canvas. Scope presentation to home; keep business dialogs intact. */
+body.chat-home{background:#fafafa}
+body.chat-home>main{padding:0 32px!important}
+body.chat-home .workspace{max-width:960px}
+body.chat-home .workspace>#bank-assistant{height:100dvh!important;border:0;border-radius:0;background:transparent;box-shadow:none}
+body.chat-home .workspace>#bank-assistant .agent-head{padding:24px 8px 12px;gap:10px}
+body.chat-home .workspace>#bank-assistant .agent-head h2{font-size:16px;font-weight:650;letter-spacing:1px;color:#222}
+body.chat-home .workspace>#bank-assistant .agent-icon{width:34px;height:34px;border-radius:11px;font-size:23px}
+body.chat-home .workspace>#bank-assistant .agent-disclaimer{padding:0 8px 16px;color:#888;font-size:10px;letter-spacing:.5px;border-bottom:1px solid #ebebeb}
+body.chat-home .workspace>#bank-assistant #messages{padding:28px 36px 20px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#ddd transparent}
+body.chat-home .workspace>#bank-assistant #messages:empty{display:flex!important;flex-direction:column;justify-content:center;align-items:center;padding-bottom:48px}
+body.chat-home .workspace>#bank-assistant #messages:empty::before{content:'让每一笔，都从容。';padding:0;font-size:clamp(26px,3.8vw,40px);font-weight:550;letter-spacing:1px;color:#222;line-height:1.5}
+body.chat-home .workspace>#bank-assistant #messages:empty::after{content:'说说你的需求，剩下的交给泊岸';margin-top:14px;font-size:14px;letter-spacing:1px;color:#888;text-align:center}
+body.chat-home .workspace>#bank-assistant .message{margin-bottom:28px;max-width:100%}
+body.chat-home .workspace>#bank-assistant .message-label{font-size:11px;letter-spacing:0;margin-bottom:10px}
+body.chat-home .workspace>#bank-assistant .answer-body{font-size:14px;line-height:1.9}
+body.chat-home .workspace>#bank-assistant .message.assistant>.answer-body{background:transparent;border:0;border-radius:0;padding:0 0 0 2px;box-shadow:none}
+body.chat-home .workspace>#bank-assistant .message.user .answer-body{background:#ececec;border:0;border-radius:18px 18px 5px 18px;padding:12px 18px;color:#222;max-width:100%;box-sizing:border-box}
+body.chat-home .workspace>#bank-assistant .answer-list>li{padding-bottom:8px}
+body.chat-home .workspace>#bank-assistant .answer-list>li+li{border:0;padding-top:2px}
+body.chat-home .workspace>#bank-assistant .compact-services{padding:12px 20px 6px!important;border:0;position:relative}
+body.chat-home .compact-shortcuts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+body.chat-home .compact-shortcuts button{flex:0 0 auto;background:#fff;border:1px solid #e5e5e5;border-radius:24px;font-size:12px;padding:8px 16px!important;min-height:38px!important;transition:background .15s,border-color .15s}
+body.chat-home .compact-shortcuts button:hover{background:#eee;border-color:#bdbdbd}
+body.chat-home .shortcut-reset{margin:8px auto 0;font-size:10px;color:#888}
+body.chat-home .workspace>#bank-assistant #chat-form{margin:0 12px 18px;padding:12px 14px 10px;border:1px solid #ddd;border-radius:22px;background:#fff;box-shadow:0 6px 28px #00000005}
+body.chat-home .workspace>#bank-assistant #chat-form:focus-within{border-color:#aaa}
+body.chat-home .workspace>#bank-assistant .input-wrap{border:0;background:transparent;box-shadow:none;padding:4px 2px;align-items:flex-end}
+body.chat-home .workspace>#bank-assistant #chat-input{background:transparent;font-size:15px;line-height:1.7;padding:8px 6px;min-height:42px;box-sizing:border-box}
+body.chat-home .workspace>#bank-assistant #chat-input::placeholder{color:#999}
+body.chat-home .workspace>#bank-assistant #send{width:38px;height:38px;min-height:38px;flex:0 0 38px;border-radius:12px;font-size:23px;margin:2px}
+body.chat-home .workspace>#bank-assistant .input-foot{margin:6px 4px 0;font-size:10px}
+body.chat-home .workspace>#bank-assistant #voice-open{background:#f5f5f5;color:#555;border:1px solid #e9e9e9;border-radius:10px;min-height:32px;padding:6px 12px;font-size:11px}
+body.chat-home .workspace>#bank-assistant #voice-open[aria-pressed=true]{background:#222;color:#fff}
+body.chat-home .workspace>#bank-assistant .compact-task:not(.hidden){margin:0 20px 6px;background:#f0f0f0;border:1px solid #e0e0e0}
+body.chat-home #bank-assistant button:focus-visible{outline:2px solid #333;outline-offset:3px}
+@media(max-width:600px){
+ body.chat-home>main{padding:0!important}
+ body.chat-home .workspace>#bank-assistant .agent-head{padding:18px 18px 10px}
+ body.chat-home .workspace>#bank-assistant .agent-disclaimer{padding:0 18px 12px}
+ body.chat-home .workspace>#bank-assistant #messages{padding:22px 18px 12px}
+ body.chat-home .workspace>#bank-assistant #messages:empty{padding-bottom:24px}
+ body.chat-home .workspace>#bank-assistant .compact-services{padding:8px 12px 4px!important}
+ body.chat-home .compact-shortcuts{gap:6px}
+ body.chat-home .compact-shortcuts button{padding:7px 12px!important;font-size:11px;min-height:36px!important}
+ body.chat-home .workspace>#bank-assistant #chat-form{margin:0 10px max(10px,env(safe-area-inset-bottom));padding:8px 10px;border-radius:18px}
+ body.chat-home .workspace>#bank-assistant #chat-input{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){body.chat-home .workspace>#bank-assistant #messages{scroll-behavior:auto}body.chat-home .compact-shortcuts button{transition:none}}
+
+/* Reading-first chat: quiet controls, stable scrolling and a compact compose dock. */
+.conversation-latest{align-self:center;flex-shrink:0;border:1px solid #ddd;background:#fff;color:#444;border-radius:22px;padding:7px 16px;font-size:12px;box-shadow:0 3px 12px #00000008;margin:0 0 6px}
+.reply-tools{display:flex;margin-top:10px;gap:8px}
+.reply-tools button{background:transparent;border:0;border-radius:6px;color:#888;padding:4px 6px;font-size:11px}
+.reply-tools button:hover{background:#eee;color:#333}
+body.chat-home .workspace>#bank-assistant #messages{scroll-behavior:auto;padding-left:52px;padding-right:52px}
+body.chat-home .workspace>#bank-assistant .message.user .message-label{display:none}
+body.chat-home .workspace>#bank-assistant .message.user .answer-body{max-width:85%}
+body.chat-home .workspace>#bank-assistant .message.assistant{padding-right:24px}
+body.chat-home .workspace>#bank-assistant .message.assistant .answer-body{font-size:15px;line-height:1.85}
+body.chat-home .workspace>#bank-assistant.has-conversation .shortcut-reset{display:none}
+body.chat-home .workspace>#bank-assistant.has-conversation .compact-services{padding-top:6px!important;padding-bottom:8px!important}
+body.chat-home .workspace>#bank-assistant.has-conversation .compact-shortcuts{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
+body.chat-home .workspace>#bank-assistant.has-conversation .compact-shortcuts button{font-size:11px;padding:5px 12px!important;min-height:30px!important}
+body.chat-home #assistant-working{background:transparent;font-size:12px;padding:8px 24px;color:#777}
+body.chat-home #assistant-working:not(.hidden)::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#666;margin-right:9px;animation:conversation-pulse 1.2s ease-in-out infinite}
+body.chat-home #send:disabled{opacity:.35;cursor:wait}
+@keyframes conversation-pulse{50%{opacity:.25}}
+@media(max-width:600px){body.chat-home .workspace>#bank-assistant #messages{padding-left:18px;padding-right:18px}body.chat-home .workspace>#bank-assistant .message.assistant{padding-right:0}}
+@media(prefers-reduced-motion:reduce){body.chat-home #assistant-working:not(.hidden)::before{animation:none}}
+
+/* Semantic feedback retains color independently of the monochrome page theme. */
+:root{--feedback-info:#245b9e;--feedback-info-bg:#eff6ff;--feedback-warning:#94520b;--feedback-warning-bg:#fff8e6;--feedback-error:#b42332;--feedback-error-bg:#fff0f1;--feedback-success:#237348;--feedback-success-bg:#edf8f0}
+.badge.green{background:var(--feedback-success-bg);color:var(--feedback-success)!important}
+.badge.yellow{background:var(--feedback-warning-bg);color:var(--feedback-warning)!important}
+.badge.red{background:var(--feedback-error-bg);color:var(--feedback-error)!important}
+.notice,.transfer-warning{background:var(--feedback-warning-bg);border-color:#efd29b;color:var(--feedback-warning)}
+.notice .text-button,.transfer-warning b{color:var(--feedback-warning)}
+.error{background:var(--feedback-error-bg);color:var(--feedback-error);border:1px solid #f3c5ca}
+#auth-error,.recipient-error,.transfer-error,.wealth-order-error,.account-details-error,.statement-error,
+form [role=alert]{color:var(--feedback-error)}
+#bank-assistant .message.system .answer-body{background:var(--feedback-info-bg);border-color:#cbdff8;color:var(--feedback-info)}
+#bank-assistant .message.system .message-label{color:var(--feedback-info)}
+.toast{background:#234b72;color:#fff;border:1px solid #365e85}
+.dag-node.done,.workflow-timeline .node-done .step-number{color:var(--feedback-success)}
+.dag-node.waiting,.workflow-timeline .node-waiting .step-number{color:var(--feedback-warning)}
+.dag-node.failed,.workflow-timeline .node-failed .step-number{color:var(--feedback-error)}
+.otp-code{color:var(--feedback-info)}
+.completed-result{margin:14px 0;border:1px solid #c7e4d1;border-radius:12px;background:var(--feedback-success-bg);overflow:hidden}
+.completed-result>summary{padding:12px 16px;color:var(--feedback-success);cursor:pointer;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.completed-result>summary:focus-visible{outline:2px solid var(--feedback-success);outline-offset:-3px}
+.completed-result-body{padding:12px 16px;background:#fff;border-top:1px solid #d8eade;color:#444;white-space:normal}
+#bank-assistant .completed-result-body p{font-size:12px;margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.completed-result-body .text-button{color:var(--feedback-success);padding:8px 0}
+
+/* Wealth: concise product facts, progressive details, direct holding actions. */
+#bank-assistant .wealth-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#bank-assistant .wealth-picker button{padding:12px;text-align:left;border-radius:12px}
+#wealth-guide-toolbar{padding:14px 16px;margin:12px 0;background:#fafafa}
+#wealth-guide-toolbar>p{margin:0 0 8px;font-size:12px;color:#666}
+#wealth-guide-toolbar button{padding:7px 10px;margin:3px;font-size:12px}
+#products .product{padding:16px;margin:12px 0;border-radius:14px}
+#products .product>p{line-height:1.7;margin:8px 0}
+.wealth-match{padding-top:10px;margin-top:10px}
+.wealth-terms-brief{color:#444!important;font-size:12px!important;margin:6px 0!important}
+.wealth-match>strong{font-size:12px;font-weight:500;color:#666}
+.wealth-match details{margin:8px 0;color:#666;font-size:12px}
+.wealth-match summary{cursor:pointer;padding:4px 0}
+.wealth-match-warning{color:var(--feedback-warning)!important;background:var(--feedback-warning-bg);padding:7px 10px;border-radius:7px;margin:0 0 8px!important}
+.wealth-holding{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.wealth-holding:first-child{padding-top:0}.wealth-holding:last-child{padding-bottom:0;border:0}
+.wealth-holding strong{font-size:13px}.wealth-holding p{margin:5px 0;font-size:13px}
+.wealth-holding small{display:block;color:#777;font-size:11px;line-height:1.7}.wealth-holding button{flex-shrink:0}
+#cashflow-wealth-dialog{width:min(580px,calc(100% - 24px));max-height:88dvh;overflow:auto;padding:24px;border:1px solid #ddd;border-radius:20px;background:#fff;color:#333}
+#cashflow-wealth-dialog::backdrop{background:#0006}
+#cashflow-wealth-dialog h2{font-size:21px;margin:0 0 14px}
+#cashflow-wealth-dialog>p{font-size:12px;line-height:1.8}
+#cashflow-wealth-dialog form{display:grid;gap:12px}
+#cashflow-wealth-dialog label{display:grid;gap:5px;font-size:12px}
+#cashflow-wealth-dialog input:not([type=checkbox]),#cashflow-wealth-dialog select{width:100%;padding:9px 12px;border:1px solid #ddd;border-radius:8px;background:white;box-sizing:border-box}
+#cashflow-wealth-dialog label:has(input[type=checkbox]){display:flex;align-items:flex-start;gap:8px}
+.cashflow-matches{display:grid;gap:10px;margin-top:12px}.cashflow-matches article{padding:14px;border:1px solid #ddd;background:#fff;border-radius:12px}.cashflow-matches article p{font-size:12px!important;color:#666;margin:8px 0!important}
+.wealth-category-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.wealth-category-tabs button{border:1px solid #ddd;border-radius:20px;background:#fff;color:#555;padding:8px 15px;font-size:13px}
+.wealth-category-tabs button[aria-pressed=true]{background:#222;color:#fff;border-color:#222}
+.wealth-category-note{font-size:12px;line-height:1.8;color:#777;margin:0 0 12px}
+.catalog-metrics{margin:14px 0}.catalog-rate{display:block;color:#c62f3d;font-size:32px;font-weight:650;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.3}
+.catalog-rate-label{display:block;font-size:11px;color:#777;margin:4px 0 10px}
+.catalog-rate.is-negative{color:#16804a}
+.catalog-tags{display:flex;flex-wrap:wrap;gap:6px}.catalog-tag{font-size:10px;border-radius:5px;padding:3px 7px}
+.catalog-tag.blue{background:#edf4ff;color:#315e99}.catalog-tag.green{background:#eaf6ef;color:#237348}.catalog-tag.orange{background:#fff3df;color:#94520b}.catalog-tag.red{background:#ffedf0;color:#b42332}.catalog-tag.purple{background:#f2edfa;color:#71508f}
+.catalog-metrics details{margin-top:8px;font-size:11px;color:#888}.catalog-metrics summary{cursor:pointer}.catalog-metrics details p{font-size:11px!important;line-height:1.8}
+#wealth-special-category{padding:22px;border:1px solid #ddd;border-radius:16px;background:#fff}#wealth-special-category h3{margin:0 0 12px}#wealth-special-category p{font-size:12px;line-height:1.8;color:#666}
+/* Read-only decision support preserves semantic status colors. */
+.response-evidence{margin-top:10px;color:#6b7280;font-size:.82rem;border-top:1px solid #e5e7eb;padding-top:8px;}
+.response-evidence summary{cursor:pointer;}
+.response-evidence p{margin:6px 0;}
+.advisory-results{display:grid;gap:10px;margin-top:12px;}
+.health-item{padding:10px 12px;border-radius:10px;margin:0;border-left:3px solid;}
+.health-item.warning{background:#fff7e6;color:#92400e;border-color:#d97706;}
+.health-item.success{background:#edf8f0;color:#166534;border-color:#16a34a;}
+.health-item.info{background:#eff6ff;color:#1e40af;border-color:#3b82f6;}
+#goal-plan-dialog{width:min(560px,94vw);max-height:88vh;overflow:auto;}
+#goal-plan-dialog form{display:grid;gap:12px;}
+.goal-conversation{padding:14px;border:1px solid #e5e7eb;border-radius:14px;background:#fafafa;}
+.goal-conversation p{margin:0;font-size:13px;line-height:1.7;}
+.goal-conversation form{display:flex;gap:8px;flex-wrap:wrap;}
+.goal-conversation input{flex:1;min-width:160px;width:100%;border:1px solid #d4d4d4;border-radius:10px;padding:10px;background:white;}
+.goal-quick-options{display:flex;gap:8px;flex-wrap:wrap;}
+.goal-conversation [role=alert]{color:#b45309;}
+/* Readable answers: one opening conclusion, compact details, visible cautions. */
+#bank-assistant .answer-lead{margin:0 0 10px;font-weight:500;color:#222;line-height:1.75;}
+#bank-assistant .answer-section{font-weight:650;margin:16px 0 8px;line-height:1.6;}
+#bank-assistant .answer-list{margin:8px 0;padding-left:19px;}
+#bank-assistant .answer-list>li,#bank-assistant .answer-list>li+li{padding:3px 0 3px 2px;border:0;line-height:1.75;}
+#bank-assistant .answer-paragraph.answer-caution{margin:12px 0 8px;padding:8px 12px;border-left:3px solid #d97706;background:#fff7e6;color:#92400e;font-size:12px;line-height:1.7;border-radius:0 8px 8px 0;}
+#bank-assistant .answer-body strong{font-weight:650;}
+.cashflow-next{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));}
+.wealth-picker{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));}
+.wealth-picker>details{grid-column:1/-1;color:#666;font-size:13px;padding-top:8px;}
+.wealth-picker>details summary{cursor:pointer;margin-bottom:8px;}
+.wealth-conversation{padding:18px;border:1px solid #e5e5e5;border-radius:16px;background:#fafafa;max-width:100%;}
+.wealth-conversation h2{font-size:17px;margin:0 0 12px;}
+.wealth-conversation .wealth-guide-choices{display:flex;gap:8px;flex-wrap:wrap;}
+.wealth-conversation form{display:grid;gap:10px;}
+.wealth-result{padding:14px;border:1px solid #e5e5e5;border-radius:12px;}
+#goal-plan-dialog [hidden]{display:none!important;}
+#goal-plan-dialog details label{display:block;margin:10px 0;}
+#goal-plan-dialog{border:1px solid #e5e5e5;border-radius:20px;padding:24px;box-shadow:0 20px 70px #0002;box-sizing:border-box;}
+#goal-plan-dialog::backdrop{background:#0003;}
+#goal-plan-dialog h2{font-size:18px;margin:0 0 14px;}
+#goal-plan-dialog>p{font-size:13px;line-height:1.75;color:#666;}
+#goal-plan-dialog label{font-size:13px;color:#444;}
+#goal-plan-dialog input:not([type=checkbox]),#goal-plan-dialog select{display:block;width:100%;box-sizing:border-box;margin-top:7px;border:1px solid #ddd;border-radius:10px;padding:10px 12px;font:inherit;background:#fafafa;}
+#goal-plan-dialog form button{border:1px solid #ddd;border-radius:10px;padding:10px 18px;background:#fff;cursor:pointer;}
+#goal-plan-dialog form button.primary{background:#222;color:white;}
+#goal-plan-dialog summary{cursor:pointer;font-size:13px;padding:10px;background:#f5f5f5;border-radius:10px;}
+.wealth-conversation>button{margin:5px;}
+/* Reference-inspired answer cards, using Boan's neutral palette. */
+body.chat-home .workspace>#bank-assistant .message.assistant>.answer-body,
+#bank-assistant .message.assistant>.answer-body{background:#fff;border:1px solid #ededed;border-radius:18px;padding:18px 20px;box-shadow:0 3px 16px #00000003;}
+#bank-assistant .message.assistant .answer-lead{margin-bottom:8px;}
+.answer-guide-card{background:#fff;border:1px solid #ededed;border-radius:18px;padding:20px;margin-top:12px;}
+.answer-guide-card h3,.answer-related h3{margin:0 0 14px;font-size:15px;font-weight:650;}
+.answer-steps{list-style:none;counter-reset:guide;display:grid;gap:16px;margin:0;padding:16px;background:#f7f7f7;border-radius:12px;}
+.answer-steps>li{counter-increment:guide;position:relative;padding-left:30px;}
+.answer-steps>li:before{content:counter(guide);position:absolute;left:0;top:1px;width:21px;height:21px;display:grid;place-items:center;border:1px solid #bdbdbd;border-radius:50%;font-size:12px;color:#444;}
+.answer-steps strong{font-size:14px;}
+#bank-assistant .answer-steps p{margin:5px 0;font-size:13px;line-height:1.75;color:#555;}
+.answer-action-link{border:0;background:transparent;color:#242424;text-decoration:underline;text-underline-offset:4px;padding:5px 0;cursor:pointer;font:inherit;font-size:13px;text-align:left;}
+.answer-action-link:hover{color:#000;background:#eee;}
+.answer-action-link:focus-visible{outline:2px solid #555;outline-offset:4px;border-radius:3px;}
+.answer-guide-note{margin-top:16px;border-left:3px solid #d97706;padding:10px 12px;background:#fff7e6;border-radius:0 10px 10px 0;color:#92400e;}
+#bank-assistant .answer-guide-note p{margin:5px 0 0;font-size:12px;line-height:1.75;}
+.answer-related{margin-top:12px;padding:18px 20px;border:1px solid #e7e7e7;border-radius:18px;background:linear-gradient(120deg,#fafafa,#f0f0f0);display:grid;gap:5px;}
+.answer-related h3{margin-bottom:5px;}
+.wealth-answer>.wealth-picker{margin-top:12px;}
+@media(max-width:600px){body.chat-home .workspace>#bank-assistant .message.assistant>.answer-body,.answer-guide-card,.answer-related{padding:14px;border-radius:14px;}.answer-steps{padding:12px;}}
+
+/* Conversation studio: a calm entry, readable thread, and explicit business actions. */
+#page-assistance{position:fixed;right:20px;bottom:18px;z-index:100;width:min(296px,calc(100vw - 32px));box-sizing:border-box;padding:12px 14px;background:#fff;border:1px solid #e5e5e5;border-radius:14px;box-shadow:0 6px 24px #0000000d;color:#333}
+#page-assistance[hidden]{display:none!important}
+#page-assistance strong{font-size:12px;display:block;line-height:1.5;overflow-wrap:anywhere}
+#page-assistance p{font-size:11px;line-height:1.65;color:#747474;margin:7px 0 10px}
+#page-assistance .assistance-actions{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+#page-assistance button{font-size:11px;padding:5px 8px;min-height:28px;border:1px solid #e5e5e5;border-radius:7px;background:#fff;color:#555;cursor:pointer}
+#page-assistance #assistance-content>.assistance-actions>button:first-child{background:#282828;color:white;border-color:#282828}
+#page-assistance [hidden]{display:none!important}
+.assistance-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#page-assistance .assistance-heading button{border:0;background:transparent;color:#888;flex-shrink:0;padding:3px 0;min-height:24px}
+#page-assistance.is-collapsed{width:min(224px,calc(100vw - 32px));padding:8px 12px}
+.assistance-more{position:relative;margin-left:auto}
+.assistance-more>summary{font-size:11px;color:#777;cursor:pointer;list-style:none;padding:6px 3px}
+.assistance-more>summary::-webkit-details-marker{display:none}
+#page-assistance .assistance-more .assistance-voice{position:absolute;right:0;bottom:32px;width:140px;padding:7px;display:grid;background:white;border:1px solid #e5e5e5;border-radius:10px;box-shadow:0 6px 24px #0001;z-index:1}
+#page-assistance .assistance-more:not([open]) .assistance-voice{display:none}
+#page-assistance.assistance-in-dialog{position:static;width:100%;margin-top:16px;box-shadow:none;background:#fafafa}
+.assistance-voice{margin:0}
+#page-assistance .assistance-voice button:first-child{background:#f4f4f4;color:#444;border-color:#e5e5e5}
+.assistance-voice-status{display:block;font-size:10px;color:#777;line-height:1.5;margin-top:6px}
+.assistance-voice-status:empty{display:none}
+body.has-page-assistance.chat-home .workspace>#bank-assistant{padding-bottom:var(--assistance-clearance,80px)}
+body.has-page-assistance:not(.chat-home)>main{padding-bottom:var(--assistance-clearance,80px)!important}
+.assistance-progress{font-size:11px;color:#777;white-space:nowrap;margin-left:auto}
+#page-assistance .assistance-heading{gap:8px;flex-wrap:wrap}
+#page-assistance .assistance-heading strong{min-width:0;flex:1 1 120px;overflow-wrap:anywhere;line-height:1.5}
+#page-assistance .assistance-progress{padding:2px 7px;border-radius:6px;background:#f2f2f2;font-variant-numeric:tabular-nums}
+#page-assistance .assistance-progress[hidden]{display:none}
+.assistance-highlight{outline:2px solid #555!important;outline-offset:5px;scroll-margin-block:90px}
+@media(max-width:600px){#page-assistance button{min-height:36px}#page-assistance p{font-size:12px}#page-assistance{width:min(280px,calc(100vw - 32px))}}
+@media(max-width:600px){#page-assistance{right:16px;bottom:max(12px,env(safe-area-inset-bottom))}body.chat-home .workspace>#bank-assistant .agent-head{flex-wrap:wrap}body.chat-home .conversation-controls{gap:3px}}
+body.chat-home .workspace>#bank-assistant .compact-older .answer-related{display:none}
+#bank-assistant .recipient-picker,#bank-assistant .transfer-amount-card{border:1px solid #e7e7e7;border-radius:16px;background:#fafafa;padding:18px;margin:15px 0 0;box-shadow:none}
+#bank-assistant .transfer-amount-card input{background:#fff;border:1px solid #dedede;border-radius:10px;padding:10px 12px}
+#bank-assistant .transfer-amount-card .memo-chips button{font-size:11px;border-radius:7px;background:white;border:1px solid #e8e8e8;padding:5px 9px}
+body.chat-home{background:#fff;color:#202124}
+body.chat-home>main{padding:0 36px!important}
+body.chat-home .workspace{max-width:1160px}
+body.chat-home .workspace>#bank-assistant{background:#fff;overflow:visible}
+body.chat-home .workspace>#bank-assistant .agent-head{order:0;min-height:72px;padding:16px 0;box-sizing:border-box;flex-shrink:0;gap:11px}
+body.chat-home .workspace>#bank-assistant .agent-head h2{font-size:17px;letter-spacing:.2px}
+body.chat-home .workspace>#bank-assistant .agent-head h2::after{content:'bank';display:block;margin-top:3px;font-size:10px;font-weight:400;line-height:1;letter-spacing:2px;color:#858585}
+body.chat-home .workspace>#bank-assistant .agent-icon{width:35px;height:35px;border-radius:12px}
+.conversation-controls{margin-left:auto;display:flex;align-items:center;gap:10px}
+body.chat-home .workspace>#bank-assistant .agent-head .conversation-controls button{display:inline-flex!important;align-items:center;justify-content:center;min-height:36px;font-size:12px;padding:8px 13px;border:1px solid #e8e8e8;border-radius:10px;background:white;color:#444;cursor:pointer}
+.conversation-menu{position:relative}.conversation-menu>summary{list-style:none;font-size:12px;padding:10px 12px;color:#656565;border-radius:9px;cursor:pointer}.conversation-menu>summary::-webkit-details-marker{display:none}
+.conversation-menu>summary:hover{background:#f5f5f5}
+.conversation-menu-items{position:absolute;right:0;top:42px;z-index:50;display:grid;gap:4px;min-width:152px;padding:7px;background:#fff;border:1px solid #e9e9e9;border-radius:14px;box-shadow:0 12px 40px #0000000d}
+body.chat-home .workspace>#bank-assistant .agent-head .conversation-menu-items button{justify-content:flex-start;border:0!important}
+body.chat-home .workspace>#bank-assistant .agent-disclaimer{order:1;align-self:center;padding:0 0 12px;border:0;font-size:10px;color:#939393;letter-spacing:.2px;flex-shrink:0}
+body.chat-home .workspace>#bank-assistant #messages{order:2;width:100%;max-width:800px;align-self:center;box-sizing:border-box;padding:24px 18px 36px;min-height:0;flex:1;overflow-y:auto;overscroll-behavior:contain}
+body.chat-home .workspace>#bank-assistant:not(.has-conversation) #messages{flex:0 0 auto;margin-top:clamp(32px,12vh,150px);padding:24px 16px 32px;overflow:visible}
+body.chat-home .workspace>#bank-assistant #messages:empty::before{content:'每一笔，都有好安排。';font-size:clamp(28px,3.2vw,40px);font-weight:550;letter-spacing:-1px;line-height:1.5}
+body.chat-home .workspace>#bank-assistant #messages:empty::after{content:'我是泊岸客，查账、转账、理财，从一句话开始。';font-size:13px;color:#898989;letter-spacing:0;margin-top:13px;line-height:1.8}
+body.chat-home .workspace>#bank-assistant .message{margin:0 0 32px;max-width:100%;min-width:0}
+body.chat-home .workspace>#bank-assistant .message.assistant{padding:0 22px 0 0}
+body.chat-home .workspace>#bank-assistant .message.assistant .message-label{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:600;color:#858585;margin-bottom:12px}
+body.chat-home .workspace>#bank-assistant .message.assistant .message-label::before{content:'✳';font-size:15px;color:#3d4e2c}
+body.chat-home .workspace>#bank-assistant .message.assistant .message-label .assistant-avatar{display:none}
+body.chat-home .workspace>#bank-assistant .message.assistant>.answer-body{padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;font-size:15px;line-height:1.85;color:#343434}
+body.chat-home .workspace>#bank-assistant .message.user{display:flex;justify-content:flex-end;align-items:flex-end}
+body.chat-home .workspace>#bank-assistant .message.user .answer-body{max-width:85%;background:#f2f2f2;border-radius:20px 20px 6px 20px;border:0;padding:11px 17px;font-size:14px;line-height:1.7}
+body.chat-home .workspace>#bank-assistant .answer-lead{font-weight:500;color:#222}
+body.chat-home .workspace>#bank-assistant .answer-list{margin:8px 0;padding-left:20px}
+body.chat-home .workspace>#bank-assistant .answer-list>li{padding:3px 0 3px 2px;line-height:1.8}
+body.chat-home .workspace>#bank-assistant #chat-form{order:7;width:calc(100% - 36px);max-width:764px;align-self:center;box-sizing:border-box;flex-shrink:0;margin:0 0 max(18px,env(safe-area-inset-bottom));padding:10px 14px 9px;background:#fff;border:1px solid #dedede;border-radius:22px;box-shadow:0 4px 20px #00000004}
+body.chat-home .workspace>#bank-assistant #chat-form:focus-within{border-color:#8c8c8c;box-shadow:0 0 0 3px #00000003}
+body.chat-home .workspace>#bank-assistant #chat-input{font-size:15px;min-height:45px;padding:8px 2px}
+body.chat-home .workspace>#bank-assistant #send{border-radius:50%;width:34px;height:34px;min-height:34px;flex-basis:34px;font-size:21px}
+body.chat-home .workspace>#bank-assistant .compact-services{order:6;align-self:center;flex-shrink:0;width:100%;max-width:800px;box-sizing:border-box;padding:10px 18px 12px!important;margin:0;background:transparent}
+body.chat-home .workspace>#bank-assistant .compact-shortcuts{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;overflow:visible;padding:0}
+body.chat-home .workspace>#bank-assistant .compact-shortcuts button{border:1px solid #ebebeb;border-radius:9px;background:#fff;color:#686868;min-height:32px!important;padding:6px 12px!important;font-size:11px;white-space:nowrap}
+body.chat-home .workspace>#bank-assistant .compact-shortcuts button:hover{background:#f6f6f6;color:#222;border-color:#d6d6d6}
+body.chat-home .workspace>#bank-assistant .shortcut-reset{display:none!important}
+body.chat-home .workspace>#bank-assistant .compact-task:not(.hidden){order:4;align-self:center;width:calc(100% - 36px);max-width:764px;flex-shrink:0;margin:0 0 4px;padding:11px 16px;border:1px solid #e8e8e8;border-radius:12px;background:#fafafa;font-size:12px;text-align:left;color:#515151}
+body.chat-home .conversation-latest{order:3;margin:0 0 5px;padding:7px 14px;box-shadow:0 3px 10px #00000008}
+body.chat-home #assistant-working{order:5;width:100%;max-width:764px;align-self:center;box-sizing:border-box;flex-shrink:0;font-size:12px;padding:9px 0}
+body.chat-home .workspace>#bank-assistant .reply-tools{margin-top:9px}
+body.chat-home .workspace>#bank-assistant .reply-tools button{font-size:10px;color:#959595;padding:3px 0}
+#bank-assistant .answer-related{display:flex;flex-wrap:wrap;gap:7px;background:transparent;border:0;border-radius:0;padding:0;margin-top:15px;box-shadow:none}
+#bank-assistant .answer-related h3{flex-basis:100%;font-size:10px;font-weight:400;color:#909090;margin:0 0 2px}
+#bank-assistant .answer-related .answer-action-link{font-size:11px;text-decoration:none;border:1px solid #e8e8e8;border-radius:8px;padding:7px 10px;background:#fff;color:#5d5d5d;line-height:1.4}
+#bank-assistant .answer-related .answer-action-link:hover{background:#f7f7f7;border-color:#c9c9c9}
+#bank-assistant .response-evidence{font-size:11px;border:0;padding:0;margin-top:12px;color:#858585}
+#bank-assistant .response-evidence[open]{padding:12px;background:#fafafa;border-radius:10px}
+#bank-assistant .response-evidence p{font-size:12px;line-height:1.75}
+body.chat-home .workspace>#bank-assistant .review-options{display:flex;gap:8px;flex-wrap:wrap;border:1px solid #e7e7e7;background:#fafafa;border-radius:16px;padding:18px;margin:16px 0 0}
+body.chat-home .workspace>#bank-assistant .review-options>p{flex-basis:100%;margin:0 0 6px;font-size:14px;line-height:1.7}
+body.chat-home .workspace>#bank-assistant .review-options>p.muted{font-size:11px;color:#858585}
+body.chat-home .workspace>#bank-assistant .review-options>button{padding:9px 12px;min-height:36px;border:1px solid #ddd;border-radius:9px;font-size:12px;background:#fff;color:#555}
+body.chat-home .workspace>#bank-assistant .review-options>button:first-of-type{background:#242424;border-color:#242424;color:#fff}
+.chat-service-dialog,dialog:has(>[data-rollback-preview]),dialog:has(>h2){box-sizing:border-box;max-width:calc(100vw - 32px);max-height:86dvh;overflow:auto;border:1px solid #e5e5e5;border-radius:20px;padding:26px;background:white;color:#282828;box-shadow:0 24px 80px #0002}
+.chat-service-dialog{width:460px}.chat-service-dialog::backdrop{background:#0004;backdrop-filter:blur(3px)}
+.chat-service-dialog h2{font-size:20px;font-weight:600;margin:0 0 18px}.chat-service-dialog>p{font-size:13px;line-height:1.8;color:#777;margin-bottom:20px}
+.chat-service-dialog>button{margin:4px 8px 0 0;border-radius:10px;padding:10px 16px}
+.chat-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:20px}
+.chat-service-grid button{padding:15px;border:1px solid #e8e8e8;border-radius:12px;background:#fafafa;text-align:left;font-size:13px;color:#444}
+.chat-service-grid button:hover{background:#f0f0f0;border-color:#ccc}
+#bank-assistant .answer-guide-card{padding:17px;background:#fafafa;box-shadow:none}
+#bank-assistant .answer-steps{background:transparent;padding:0}
+@media(max-width:600px){
+ body.chat-home>main{padding:0 14px!important}
+ body.chat-home .workspace>#bank-assistant .agent-head{padding:12px 2px;min-height:64px}
+ body.chat-home .workspace>#bank-assistant .agent-head .conversation-controls button{padding:7px 9px;font-size:11px;min-height:34px}
+ .conversation-controls{gap:2px}.conversation-menu>summary{padding:10px;font-size:11px}
+ body.chat-home .workspace>#bank-assistant .agent-disclaimer{font-size:9px;padding-bottom:8px}
+ body.chat-home .workspace>#bank-assistant #messages{padding:20px 5px 24px}
+ body.chat-home .workspace>#bank-assistant:not(.has-conversation) #messages{margin-top:clamp(20px,11vh,100px);padding:20px 0 26px}
+ body.chat-home .workspace>#bank-assistant #messages:empty::after{font-size:11px}
+ body.chat-home .workspace>#bank-assistant .message.assistant{padding:0}
+ body.chat-home .workspace>#bank-assistant .message.assistant>.answer-body{font-size:14px}
+ body.chat-home .workspace>#bank-assistant #chat-form{width:100%;padding:9px 12px;border-radius:18px}
+ body.chat-home .workspace>#bank-assistant .compact-services{padding:8px 0 10px!important}
+ body.chat-home .workspace>#bank-assistant .compact-shortcuts{gap:5px}
+ body.chat-home .workspace>#bank-assistant .compact-shortcuts button{font-size:10px;padding:6px 8px!important}
+ body.chat-home .workspace>#bank-assistant .compact-task:not(.hidden){width:100%;font-size:11px}
+ #bank-assistant .answer-related .answer-action-link{font-size:10px}
+ .chat-service-dialog{padding:22px}
+}
+.assessment-demo{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px;margin:18px 0 24px;border:1px solid #ddd;border-radius:16px;background:#f7f7f7}
+.assessment-demo p{margin:6px 0 0;font-size:13px;line-height:1.6;color:#666}
+.assessment-demo button{flex-shrink:0}
+@media(max-width:600px){.assessment-demo{align-items:stretch;flex-direction:column}.assessment-demo button{width:100%}}
+.wealth-chat-card{margin:16px 0;padding:20px;border:1px solid #e4e4e4;border-radius:18px;background:#fafafa;min-width:0}
+.wealth-chat-card h3{font-size:17px;margin:0 0 12px}.wealth-chat-card h4{font-size:16px;line-height:1.6}
+.wealth-chat-card p{line-height:1.7;overflow-wrap:anywhere}.wealth-chat-card small{display:block;color:#777;font-size:12px;line-height:1.7}
+.wealth-chat-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.wealth-chat-actions button[aria-pressed=true]{background:#242424;color:white}
+.wealth-chat-product{padding:18px 0;border-bottom:1px solid #e2e2e2}.wealth-chat-product:last-of-type{border-bottom:0}
+.wealth-chat-product .catalog-rate{font-size:25px;margin-top:12px}.wealth-chat-product details{font-size:13px;margin:12px 0}
+.wealth-chat-card label{display:block;margin:14px 0;font-size:14px}.wealth-chat-card input:not([type=checkbox]),.wealth-chat-card select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #d7d7d7;border-radius:10px;background:white;color:#222;font:inherit;margin-top:6px}
+.wealth-chat-card button{margin:4px 6px 4px 0;min-height:40px;font-size:13px;white-space:normal}.wealth-chat-choices{display:grid;gap:8px}.wealth-chat-choices button{text-align:left;background:white;border:1px solid #ddd;border-radius:12px;padding:12px 14px}.wealth-chat-choices button[aria-pressed=true]{border-color:#222;background:#eee}
+.wealth-chat-card [role=alert]{color:#b3261e}.wealth-chat-retired{opacity:.65}.wealth-chat-card .wealth-chat-compare{display:inline-flex;align-items:center;gap:5px;margin-left:12px;font-size:12px}
+body.wealth-inline-plan #bank-assistant>#plan-container{display:none!important}
+#bank-assistant:has(.wealth-chat-authorization:not(.wealth-chat-retired)) .messages{grid-column:1/-1}
+body.wealth-inline-plan #assistant-focus-dialog #bank-assistant .messages{grid-column:1/-1}
+@media(max-width:600px){.wealth-chat-card{padding:15px}.wealth-chat-actions button{flex:1 1 40%}.wealth-chat-product .catalog-rate{font-size:23px}}
+.wealth-chat-preferences{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.wealth-chat-preferences span{border:1px solid #ddd;border-radius:8px;padding:5px 9px;background:white;font-size:12px;color:#555}.wealth-chat-advice>details{font-size:13px;color:#666;margin:12px 0}.wealth-chat-advice>details summary{cursor:pointer}
+/* Reply polish: content first, restrained cards, and clear non-authorizing context labels. */
+#bank-assistant .message.assistant{white-space:normal;animation:reply-appear .18s ease-out}
+#bank-assistant .message.assistant .message-label{gap:8px;min-height:24px;margin-bottom:12px;color:#666;font-size:12px;letter-spacing:0}
+#bank-assistant .reply-context{display:inline-flex;align-items:center;border:1px solid #e7e7e7;border-radius:6px;padding:2px 7px;color:#707070;background:#fafafa;font-size:10px;font-weight:500;letter-spacing:.2px;line-height:1.5}
+#bank-assistant .reply-context-pending{color:#935b0b;background:#fff7e6;border-color:#f1d69d}
+#bank-assistant .reply-context-complete{color:#1c714b;background:#eef8f1;border-color:#cce8d6}
+#bank-assistant .message.assistant .answer-content .answer-paragraph{font-size:15px;line-height:1.9;color:#3a3a3a;letter-spacing:.12px;white-space:pre-line}
+#bank-assistant .message.assistant .answer-content .answer-lead{font-size:16px;font-weight:550;color:#202020;line-height:1.8;margin:0 0 12px}
+#bank-assistant .message.assistant .answer-heading{display:block;font-size:17px;line-height:1.6;color:#242424;font-weight:650;margin:0 0 12px}
+#bank-assistant .answer-content .answer-list{list-style:disc;margin:8px 0 0;padding:0 0 0 20px}
+#bank-assistant .answer-content .answer-list>li{padding:5px 0 5px 3px;border:0;line-height:1.9}
+#bank-assistant .answer-content .answer-list>li::marker{color:#a3a3a3;font-size:.7em}
+#bank-assistant .answer-content .answer-section{margin:20px 0 9px;font-size:15px;font-weight:650;color:#222}
+#bank-assistant .message.assistant .answer-content .answer-caution{margin-top:12px;padding:10px 13px;border-left:3px solid #d49b35;border-radius:0 9px 9px 0;background:#fff9ec;color:#8a5a17;font-size:13px;line-height:1.75}
+#bank-assistant .answer-content .answer-amount{font-weight:700;color:#222;font-variant-numeric:tabular-nums}
+#bank-assistant .answer-content .answer-reference{font-size:.88em;color:#666;overflow-wrap:anywhere}
+#bank-assistant .message.assistant>.wealth-chat-card,#bank-assistant .message.assistant>.advisory-results,#bank-assistant .message.assistant>.answer-guide-card{margin:16px 0 6px;border:1px solid #e6e6e6;background:#fafafa;border-radius:16px;padding:18px;box-shadow:none;white-space:normal}
+#bank-assistant .wealth-chat-card h3{font-size:16px;line-height:1.6;letter-spacing:.1px;margin:0 0 12px}
+#bank-assistant .wealth-chat-card p{font-size:14px;line-height:1.75;margin:8px 0;white-space:normal}
+#bank-assistant .wealth-chat-card small{font-size:12px;line-height:1.65;color:#777}
+#bank-assistant .wealth-chat-card .wealth-chat-product{padding:15px;border:1px solid #e8e8e8;border-radius:12px;background:#fff;margin:12px 0}
+#bank-assistant .wealth-chat-product>strong{display:block;font-size:15px;font-weight:650;color:#242424}
+#bank-assistant .wealth-chat-card button{border-radius:10px;min-height:40px;font-size:13px;line-height:1.5;padding:10px 14px;transition:background .15s,border-color .15s,box-shadow .15s}
+#bank-assistant .wealth-chat-card button.primary{background:#242424;color:white;border:1px solid #242424}
+#bank-assistant .wealth-chat-card button.secondary{background:#fff;border:1px solid #dedede;color:#444}
+#bank-assistant .wealth-chat-card button:not(:disabled):hover{box-shadow:0 2px 8px #00000008;border-color:#a7a7a7}
+#bank-assistant .wealth-chat-card button:focus-visible{outline:2px solid #555;outline-offset:3px}
+#bank-assistant .wealth-chat-preferences{gap:6px;margin:10px 0 14px}
+#bank-assistant .wealth-chat-preferences span{font-size:12px;line-height:1.6;color:#555;border:1px solid #e4e4e4;border-radius:7px;padding:5px 9px;background:#fff}
+#bank-assistant .wealth-chat-retired{opacity:.58}
+#bank-assistant .wealth-chat-welcome.wealth-chat-retired,#bank-assistant .wealth-chat-advice.wealth-chat-retired{display:none}
+#bank-assistant .wealth-chat-advice>details{margin:12px 0;color:#707070;font-size:12px;line-height:1.7}
+#bank-assistant .response-evidence{margin:12px 0 0;padding:0;color:#777;font-size:12px;line-height:1.6;white-space:normal}
+#bank-assistant .response-evidence>summary{display:list-item;cursor:pointer;width:fit-content;padding:4px 0;border-radius:6px;color:#777;font-size:12px}
+#bank-assistant .response-evidence[open]{background:#f7f7f7;border:1px solid #ededed;padding:12px 14px;border-radius:12px}
+#bank-assistant .response-evidence[open]>summary{color:#444;margin-bottom:6px}
+#bank-assistant .response-evidence p{font-size:12px;line-height:1.75;margin:6px 0;color:#666}
+#bank-assistant .reply-tools{margin:7px 0 0;gap:8px}
+#bank-assistant .reply-tools button{font-size:11px;color:#777;padding:5px 7px;border-radius:6px;line-height:1.5}
+#bank-assistant .reply-tools button:hover{background:#f3f3f3;color:#333}
+#bank-assistant .answer-related{margin:12px 0 0;padding:12px 0 0;border:0;border-top:1px solid #ededed;background:none;gap:7px;white-space:normal}
+#bank-assistant .answer-related h3{font-size:12px;font-weight:500;color:#777;margin:0 0 2px;line-height:1.6}
+#bank-assistant .answer-related .answer-action-link{display:inline-flex;align-items:center;gap:8px;font-size:12px;line-height:1.5;padding:7px 10px;border-radius:8px;color:#555;background:#fff;border:1px solid #e9e9e9;text-decoration:none}
+#bank-assistant .answer-related .answer-action-link:after{content:'↗';font-size:12px;color:#999}
+@keyframes reply-appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:600px){#bank-assistant .message.assistant .answer-content .answer-paragraph{font-size:14px;line-height:1.85}#bank-assistant .message.assistant .answer-content .answer-lead{font-size:15px}#bank-assistant .message.assistant>.wealth-chat-card,#bank-assistant .message.assistant>.advisory-results,#bank-assistant .message.assistant>.answer-guide-card{padding:14px;border-radius:14px}#bank-assistant .wealth-chat-card .wealth-chat-product{padding:12px}#bank-assistant .answer-related .answer-action-link{font-size:11px;padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){#bank-assistant .message.assistant{animation:none}#bank-assistant .wealth-chat-card button{transition:none}}
+#bank-assistant .model-answer .model-answer-list{margin:12px 0;padding-left:24px;display:grid;gap:12px}
+#bank-assistant .model-answer ol.model-answer-list{list-style:decimal}
+#bank-assistant .model-answer .model-answer-list>li{padding:0 0 0 4px;border:0}
+#bank-assistant .model-answer .model-answer-list>li::marker{font-size:13px;font-weight:600;color:#777}
+#bank-assistant .model-answer .answer-paragraph strong{font-weight:650;color:#242424}
+#bank-assistant .model-answer .answer-paragraph:not(.answer-lead):not(.answer-caution){font-size:14px;line-height:1.85}
+#bank-assistant .model-response-note{font-size:11px!important;line-height:1.65!important;color:#858585;margin:12px 0 0!important;white-space:normal}
+
+/* Answer hierarchy: restrained blue emphasis, neutral facts, distinct cautions. */
+#bills-view{display:none!important}
+#bank-assistant .bills-chat-card{margin-top:14px;padding:18px;border:1px solid #e4e9ee;border-radius:16px;background:#fafbfd;white-space:normal}
+#bank-assistant .bills-chat-card .bills-period{margin:0 0 12px;font-size:12px;color:#66717d}
+.bills-summary{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;color:#364351}
+.bills-summary>strong{font-size:23px;color:#285985;font-variant-numeric:tabular-nums}
+.bills-summary>small{grid-column:1/-1;font-size:12px;color:#66717d}
+.bills-top{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.bills-top>span{padding:5px 9px;border-radius:7px;background:#eef2f6;font-size:12px;color:#4c5f70}
+.bills-chat-card>details{border-top:1px solid #e4e9ee;padding:12px 0}
+.bills-chat-card summary{cursor:pointer;font-size:13px;color:#315d81;line-height:1.7}
+.bills-filters{margin:12px 0}.bills-filters select{max-width:100%;padding:7px;border:1px solid #dce2e8;border-radius:7px;background:white}
+.bills-row{padding:10px 0;border-bottom:1px solid #edf0f3}
+.bills-row>summary{display:flex;justify-content:space-between;gap:16px;color:#35414e}
+.bills-row>summary span{overflow-wrap:anywhere}.bills-row>summary strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+#bank-assistant .bills-row p,#bank-assistant .bills-chat-card .bills-note{font-size:12px;color:#66717d;line-height:1.7;overflow-wrap:anywhere;margin:8px 0 0}
+.bills-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bills-chat-card form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}
+.bills-chat-card form label{display:grid;gap:6px;flex:1;min-width:130px;font-size:12px;color:#66717d}
+.bills-chat-card input{min-width:0;width:100%;box-sizing:border-box;padding:8px;border:1px solid #dce2e8;border-radius:7px}
+.bills-chat-card button{font-size:12px;padding:8px 11px;border-radius:8px}
+@media(max-width:600px){#bank-assistant .bills-chat-card{padding:14px}.bills-summary>strong{font-size:21px}.bills-top{gap:5px}}
+.entry-reminder-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#bank-assistant .entry-reminder-actions button{font-size:12px;padding:8px 12px;border:1px solid #dce5ed;border-radius:9px;background:#f5f8fb;color:#315d81}
+#bank-assistant .entry-reminder-actions button:last-child{background:white;color:#66717d;border-color:#e5e7eb}
+#bank-assistant .message.assistant .answer-content{--answer-accent:#285985;--answer-ink:#263342;--answer-muted:#626c78}
+#bank-assistant .message.assistant .answer-content .answer-paragraph{color:#414b57;line-height:1.85;letter-spacing:0}
+#bank-assistant .message.assistant .answer-content .answer-lead{color:var(--answer-ink);font-weight:550;font-size:16px;line-height:1.8;margin-bottom:14px}
+#bank-assistant .message.assistant .answer-content .answer-section{color:var(--answer-ink);font-size:15px;margin:22px 0 10px;letter-spacing:.2px}
+#bank-assistant .message.assistant .answer-heading{color:#263342;font-size:16px;margin-bottom:12px}
+#bank-assistant .message.assistant .answer-content strong{color:var(--answer-accent);font-weight:650}
+#bank-assistant .message.assistant .answer-content .answer-amount{color:#215a88;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.15px}
+#bank-assistant .message.assistant .answer-content .answer-reference{color:var(--answer-muted);font-size:.9em}
+#bank-assistant .message.assistant .answer-content .answer-list{margin:10px 0;padding-left:21px}
+#bank-assistant .message.assistant .answer-content .answer-list>li{padding:6px 0 6px 4px}
+#bank-assistant .message.assistant .answer-content .answer-list>li::marker{color:#55738f}
+#bank-assistant .message.assistant .model-answer .answer-lead{background:#f5f8fb;border-left:3px solid #89a7c2;border-radius:0 10px 10px 0;padding:12px 15px}
+#bank-assistant .message.assistant .model-answer .model-answer-list{gap:8px;margin:14px 0;padding-left:25px}
+#bank-assistant .message.assistant .model-answer .model-answer-list>li{padding:9px 12px;background:#f8f9fa;border-radius:9px}
+#bank-assistant .message.assistant .model-answer .model-answer-list>li::marker{font-size:13px;font-weight:650;color:#436886}
+#bank-assistant .message.assistant .answer-content .answer-caution{color:#855318;background:#fff8e9;border-left-color:#ca9233;font-size:13px;line-height:1.8}
+#bank-assistant .message.assistant .answer-content .answer-caution strong,
+#bank-assistant .message.assistant .answer-content .answer-caution .answer-amount,
+#bank-assistant .message.assistant .answer-content .answer-caution .answer-reference{color:inherit}
+#bank-assistant .model-response-note{color:#66717d!important;padding-top:9px;border-top:1px solid #edf0f3;font-size:12px!important;line-height:1.7!important}
+#bank-assistant .answer-related h3{color:#66717d;font-size:12px}
+#bank-assistant .answer-related .answer-action-link{color:#315d81;border-color:#e0e7ee;background:#fff}
+#bank-assistant .answer-related .answer-action-link:after{color:#66829b}
+#bank-assistant .answer-related .answer-action-link:hover{color:#204a70;background:#f1f6fa;border-color:#b9ccdc}
+#bank-assistant .answer-related .answer-action-link:focus-visible{outline:2px solid #315d81;outline-offset:3px}
+@media(max-width:600px){
+ #bank-assistant .message.assistant .answer-content .answer-lead{font-size:15px}
+ #bank-assistant .message.assistant .model-answer .answer-lead{padding:10px 12px}
+ #bank-assistant .message.assistant .model-answer .model-answer-list>li{padding:8px 10px}
+}
+#bank-assistant .response-evidence .model-grounding{margin:10px 0;padding:10px 0;border-bottom:1px solid #e7e7e7}
+#bank-assistant .response-evidence .model-grounding strong{font-size:12px;color:#555}
+#bank-assistant .response-evidence .model-grounding p{white-space:pre-line;font-size:12px;line-height:1.8}
+/* Shared progress feedback for local rules and model requests in every chat layout. */
+#bank-assistant #assistant-working:not(.hidden)::before{content:'';display:inline-block;width:12px;height:12px;box-sizing:border-box;border:2px solid #ddd;border-top-color:#555;border-radius:50%;background:transparent;margin-right:8px;vertical-align:-2px;animation:bank-request-spin .8s linear infinite}
+@keyframes bank-request-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#bank-assistant #assistant-working:not(.hidden)::before{animation:none;border-color:#aaa;border-top-color:#555}}
+
+#bank-assistant .clarification-options{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bill-chart-card{margin:16px 0 8px;padding:18px;border:1px solid #e8ebee;border-radius:16px;background:#fff;max-width:100%;overflow:hidden}
+.bill-chart-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bill-chart-head strong{font-size:15px;color:#303a46}
+.bill-chart-head select{width:auto;max-width:160px;margin:0;padding:5px 9px;font-size:12px;border-radius:8px;background:#fafbfc}
+#bank-assistant .bill-chart-card .bill-chart-period{margin:8px 0 0;font-size:11px;color:#84909a}
+.bill-chart-image{display:block;width:100%;height:auto;max-height:230px;object-fit:contain;margin:8px 0}
+.bill-chart-source{font-size:12px;color:#687583;margin:10px 0}.bill-chart-source>summary{cursor:pointer;padding:6px 0}
+#bank-assistant .bill-chart-card .bill-chart-note{font-size:11px;color:#84909a;line-height:1.65;margin:6px 0 10px}
+.bill-chart-card details{font-size:12px;color:#687583}
+.bill-chart-card summary{cursor:pointer;padding:4px 0}
+.bill-chart-card table{width:100%;border-collapse:collapse;margin:10px 0;font-variant-numeric:tabular-nums}
+.bill-chart-card caption{text-align:left;color:#84909a;font-size:11px;margin-bottom:6px}
+.bill-chart-card th,.bill-chart-card td{padding:6px 0;border-bottom:1px solid #f0f2f4;font-size:12px;font-weight:400}
+.bill-chart-card th{text-align:left;color:#687583}.bill-chart-card td{text-align:right;color:#303a46}
+.bill-chart-card>.text-button{margin-top:8px;font-size:11px}
+.privacy-mode .bill-chart-card{display:none!important}
+.savings-followthrough{margin:14px 0;padding:14px 0;border-top:1px solid #edf0f2}
+#bank-assistant .savings-next-title{font-size:13px;font-weight:600;margin:0 0 4px;color:#455565}
+#bank-assistant .savings-scope{font-size:11px;color:#89939d;margin:3px 0 10px}
+.savings-next-actions{display:flex;flex-wrap:wrap;gap:8px}.savings-next-actions button{border-radius:20px;padding:7px 12px}
+.savings-detail:empty{display:none}.savings-detail{margin-top:12px;padding:12px;background:#fafbfc;border-radius:12px}
+.savings-expense-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 0;border-bottom:1px solid #edf0f2;font-size:12px}
+.savings-expense-row>div{min-width:0}.savings-expense-row strong{font-size:12px;font-weight:500;overflow-wrap:anywhere}.savings-expense-row small{display:block;font-size:11px;color:#89939d;margin-top:4px}
+#bank-assistant .savings-note{font-size:11px;color:#89939d;line-height:1.65;margin:8px 0}
+.savings-reminder-form{display:grid;gap:10px;max-width:360px}.savings-reminder-form label{display:grid;gap:5px}
+.savings-reminder-form input,.savings-reminder-form select{width:100%;padding:8px;border:1px solid #dce1e6;border-radius:8px;background:white;color:#3e4a57}
+.spending-reminder-card,.savings-subscription-result{margin:12px 0;padding:14px;border-radius:12px;border:1px solid #e4e9ed;background:#fafbfc;font-size:12px}
+.spending-reminder-card.is-warning{border-color:#ead4ad;background:#fffbf2}.spending-reminder-card.is-warning>strong{color:#946519}
+.privacy-mode :is(.savings-followthrough,.savings-subscription-result,.spending-reminder-card){display:none!important}
+.spending-insight-evidence{margin:12px 0;font-size:12px;color:#687583}.spending-insight-evidence summary{padding:6px 0;cursor:pointer}
+.spending-insight-evidence[open]{padding:12px;background:#fafbfc;border-radius:12px}
+.spending-merchant{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #edf0f2;font-size:12px}
+.spending-merchant strong{font-weight:500;overflow-wrap:anywhere}.spending-merchant small{display:block;color:#8a959f;margin-top:4px}.spending-merchant>span{font-variant-numeric:tabular-nums;text-align:right}
+#bank-assistant .spending-insight-note{font-size:11px;line-height:1.7;color:#85909a;margin:6px 0}
+.spending-whatif{padding:13px 15px;border-radius:12px;background:#f6f9fc;border:1px solid #e2eaf1;margin:12px 0;font-size:12px}.spending-whatif>strong{color:#3e607e}
+.spending-exclusion-choices{display:grid;gap:6px;margin:12px 0}.spending-exclusion-choices button{text-align:left;padding:9px 12px;background:#fafbfc;border-radius:9px;color:#476984;font-size:12px}
+.privacy-mode :is(.spending-insight-evidence,.spending-whatif,.spending-exclusion-choices){display:none!important}
+.subscription-chat-card{margin:14px 0;padding:15px 17px;border:1px solid #e5e8eb;border-radius:14px;background:#fafbfc}
+.subscription-chat-card>strong{display:block;font-size:14px;color:#303a46}.subscription-chat-name{font-weight:500}
+#bank-assistant .subscription-chat-meta{display:block;margin-top:5px;font-size:11px;color:#7c8792}
+#bank-assistant .subscription-chat-note{font-size:12px;line-height:1.7;color:#687583;margin:9px 0}
+.subscription-chat-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #e8edf0}.subscription-chat-row>div{min-width:0}.subscription-chat-row strong{font-size:13px;font-weight:500;overflow-wrap:anywhere}.subscription-chat-row button{flex-shrink:0;font-size:12px;border-radius:18px}
+.subscription-chat-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.subscription-chat-card>button{margin-top:12px;font-size:12px}
+.subscription-chat-retired{opacity:.65}.privacy-mode .subscription-chat-card{display:none!important}
+.workflow-route{margin:16px 0;padding:16px 18px;border:1px solid #e3e3e3;border-radius:14px;background:#fafafa}
+.workflow-route>strong{display:block;font-size:14px;color:#222}.workflow-route-progress{font-size:12px;color:#777;margin:7px 0}.workflow-route-done{font-size:13px;color:#333}
+.workflow-route details{margin:10px 0;font-size:12px;color:#666}.workflow-route summary{cursor:pointer}.workflow-route ol{padding-left:20px;line-height:1.9}.workflow-route [aria-current=step]{font-weight:600;color:#222}
+#bank-assistant .workflow-route-note{font-size:11px;color:#888;line-height:1.6;margin:10px 0}.workflow-route>button{margin-top:4px;border-radius:20px;font-size:13px}.privacy-mode .workflow-route{display:none!important}
+.redemption-chat-card{margin:14px 0;padding:16px;border:1px solid #e5e8eb;border-radius:14px;background:#fafbfc}.redemption-chat-card>strong{display:block;font-size:14px;color:#303a46}
+.redemption-chat-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #e7ebee}.redemption-chat-row>div{min-width:0}.redemption-chat-row strong{font-size:13px;overflow-wrap:anywhere}
+#bank-assistant .redemption-chat-row p{margin:5px 0;font-size:13px}#bank-assistant .redemption-chat-meta{display:block;font-size:11px;color:#7c8792;margin-top:5px}
+.redemption-chat-row button{flex-shrink:0;font-size:12px;border-radius:18px}.redemption-status{display:inline-block;margin:7px 0 2px;padding:3px 7px;border-radius:5px;background:#eef1f4;color:#65717b;font-size:11px}.redemption-status.is-ready{background:#eaf3ec;color:#39704e}.redemption-status.is-unavailable{background:#fff3dd;color:#926519}
+.redemption-holding-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.redemption-holding-head .redemption-status{margin:0}.redemption-chat-row{padding:11px 0}
+#bank-assistant .redemption-chat-note{font-size:11px;color:#7c8792;line-height:1.7;margin:11px 0}.redemption-chat-card>button{font-size:12px}.privacy-mode .redemption-chat-card{display:none!important}
+@media(max-width:600px){.bill-chart-card{padding:12px;border-radius:12px}.bill-chart-head{gap:8px}.bill-chart-head strong{font-size:14px}.bill-chart-head select{font-size:11px}}
+.subscription-chat-row{flex-wrap:wrap}.subscription-chat-row>div:first-child{flex:1}.subscription-chat-row .subscription-charge-evidence{flex-basis:100%;min-width:0}.subscription-charge-evidence details{font-size:12px;color:#687583;padding:7px 0}.subscription-charge-evidence summary{cursor:pointer;line-height:1.8}.subscription-charge-evidence .subscription-charge-warning{font-size:12px!important;color:#966313!important;line-height:1.7;margin:5px 0!important}.subscription-charge-evidence .subscription-charge-demo{margin-top:10px;border-top:1px solid #e8edf0;padding-top:10px}.subscription-charge-evidence .subscription-chat-actions button{white-space:normal}
+.insight-chat-card{padding:16px;margin:14px 0;border:1px solid #e5e8eb;border-radius:14px;background:#fafbfc;color:#333}.insight-chat-card>strong{display:block;font-size:14px;margin-bottom:12px}.insight-line{display:flex;justify-content:space-between;gap:16px;font-size:13px;line-height:1.7;margin:8px 0}.insight-line span{color:#687583}.insight-risk-row{display:flex;align-items:center;gap:10px;font-size:12px;margin:10px 0}.insight-risk-row progress{width:100%;flex:1;min-width:40px;accent-color:#444}.insight-chat-card summary,.insight-usage summary{cursor:pointer;font-size:12px;color:#65717d;line-height:1.8}.insight-chat-card details{margin:10px 0}.insight-chat-card .insight-note,.insight-usage .insight-note{font-size:11px!important;line-height:1.8;color:#73808c;margin:8px 0!important;overflow-wrap:anywhere}.insight-chat-card form{display:grid;gap:10px;margin:12px 0}.insight-chat-card label{display:grid;gap:6px;font-size:12px;color:#56616d}.insight-chat-card input,.insight-chat-card select{width:100%;box-sizing:border-box;border:1px solid #dfe3e8;background:white;border-radius:8px;padding:9px 10px;color:#333;min-height:36px;font:inherit}.insight-chat-card button{font-size:12px;margin-top:7px}.insight-chat-card .insight-consent{display:flex;align-items:flex-start;gap:8px;line-height:1.7}.insight-consent input{width:auto;min-height:0;margin-top:4px}.insight-chat-card .insight-error{color:#a53030;font-size:12px;line-height:1.7}.insight-usage{margin:10px 0}.privacy-mode .insight-chat-card,.privacy-mode .insight-usage{display:none!important}
+
+/* Future cash calendar: compact evidence, folded details, visible risk colors. */
+.fund-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.fund-calendar-card svg{display:block;width:100%;max-height:180px;margin:10px 0}.fund-event{padding:12px 0;border-bottom:1px solid #e5e8eb}.fund-event:last-child{border-bottom:0}.fund-event>strong{font-size:13px}.fund-event button{margin-right:8px}.fund-warning,.fund-status{color:#a76519!important;font-size:13px;line-height:1.7}.fund-tracking-card .safe-text{color:#22805c}.privacy-mode [class*=fund-][class*=card]{display:none!important}
+
+/* Cash calendar: clear hierarchy without changing business or authorization. */
+#bank-assistant .fund-calendar-card{container-type:inline-size;padding:20px;background:#fff;border:1px solid #e8e8e8;border-radius:18px;box-shadow:0 3px 18px #00000003;overflow:hidden}
+#bank-assistant .fund-calendar-card>strong{font-size:16px;letter-spacing:-.3px;color:#242424;margin:0 0 12px}
+.fund-calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.fund-calendar-period{font-size:11px;color:#777;letter-spacing:.2px}.fund-calendar-ranges{display:flex;gap:2px;border:1px solid #ebebeb;padding:3px;border-radius:10px;background:#f7f7f7}
+#bank-assistant .fund-calendar-ranges button{margin:0;border:0;border-radius:7px;padding:5px 12px;min-height:28px;font-size:11px;line-height:1.5;background:transparent;color:#777;box-shadow:none}
+#bank-assistant .fund-calendar-ranges button[aria-pressed=true]{background:#262626;color:#fff}.fund-calendar-ranges button:focus-visible{outline:2px solid #777;outline-offset:2px}
+.fund-calendar-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fund-calendar-stat{min-width:0;display:flex;flex-direction:column;gap:7px;padding:14px;border:1px solid #eee;border-radius:12px;background:#fafafa}.fund-calendar-stat>span{color:#777;font-size:11px}.fund-calendar-stat>strong{font-size:20px;font-size:clamp(15px,4cqi,24px);font-weight:650;letter-spacing:-.7px;color:#252525;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.fund-calendar-stat>small{font-size:10px;color:#8b8b8b;line-height:1.5}.fund-calendar-stat.is-warning{background:#fffbf4;border-color:#eed9ba}.fund-calendar-stat.is-warning>strong{color:#a76519}
+.fund-calendar-warning{display:flex;flex-direction:column;gap:4px;padding:10px 12px;margin-top:12px;border:1px solid #efdfc6;background:#fffaf1;border-radius:10px;color:#97611c;font-size:11px;line-height:1.6}.fund-calendar-warning strong{font-size:12px}.fund-calendar-warning span{color:#9b773f}
+.fund-calendar-chart{margin:18px 0 10px}.fund-calendar-chart-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.fund-calendar-chart-head strong{font-size:12px;font-weight:550;color:#444}.fund-calendar-chart-head>span{font-size:10px;color:#999}
+#bank-assistant .fund-calendar-chart svg{width:100%;height:auto;max-height:170px;margin:3px 0 0;overflow:visible}.fund-calendar-legend{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:16px;font-size:10px;color:#858585;margin-top:0}.fund-calendar-legend span{display:inline-flex;align-items:center;gap:6px}.fund-calendar-legend span:before{content:'';width:16px;height:0;border-top:2px solid #262626}.fund-calendar-legend .fund-legend-dashed:before{border-top:2px dashed #aaa}
+.fund-calendar-check{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:9px;background:#f7f7f7;font-size:12px;color:#666}.fund-calendar-check strong{font-size:12px;color:#333;font-variant-numeric:tabular-nums}
+.fund-calendar-actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}#bank-assistant .fund-calendar-actions button{margin:0;padding:8px 13px;border-radius:9px;min-height:34px;font-size:11px}#bank-assistant .fund-calendar-actions button:first-child{background:#292929;border-color:#292929;color:#fff}
+.fund-calendar-timeline{border-top:1px solid #eee;padding-top:15px}.fund-calendar-timeline-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}.fund-calendar-timeline-head strong{font-size:12px;font-weight:550;color:#444}.fund-calendar-count{font-size:10px;color:#888;background:#f4f4f4;padding:2px 6px;border-radius:5px}
+#bank-assistant .fund-calendar-filter{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:#888}#bank-assistant .fund-calendar-filter select{width:auto;max-width:180px;min-height:28px;padding:4px 9px;font-size:11px;border-color:#eee;border-radius:7px;background:#fafafa}
+.fund-calendar-day{font-size:11px;color:#888;margin:16px 0 5px;padding-left:10px;border-left:2px solid #d5d5d5;line-height:1.3}.fund-calendar-item{padding:10px 0;border-bottom:1px solid #f0f0f0}.fund-calendar-item:last-child{border-bottom:0}.fund-calendar-item-main{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.fund-calendar-item-info{display:flex;flex-direction:column;gap:5px;min-width:0}.fund-calendar-item-info>strong{font-size:12px;color:#3b3b3b;font-weight:550;overflow-wrap:anywhere}.fund-calendar-item-state{font-size:10px;color:#909090;line-height:1.5}.fund-calendar-item-state.is-warning{color:#a76519}.fund-calendar-item-amount{font-size:12px;font-weight:550;white-space:nowrap;color:#444;font-variant-numeric:tabular-nums}
+.fund-calendar-item-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}#bank-assistant .fund-calendar-item-tools>button{margin-top:7px;border:0;background:none;padding:0;font-size:10px;color:#717171;min-height:24px}#bank-assistant .fund-calendar-item-tools details{font-size:10px;margin:6px 0 0}#bank-assistant .fund-calendar-item-tools summary{font-size:10px}.fund-calendar-empty{display:flex;flex-direction:column;align-items:center;gap:7px;padding:22px 12px;text-align:center;background:#fafafa;border-radius:10px;margin:12px 0}.fund-calendar-empty strong{font-size:12px;font-weight:500;color:#747474}.fund-calendar-empty span{font-size:10px;color:#999;line-height:1.7}
+#bank-assistant .fund-calendar-more{display:block;width:100%;margin:10px 0;border:0;border-radius:7px;background:#f7f7f7;color:#777;padding:7px;font-size:11px}#bank-assistant .fund-calendar-more[hidden]{display:none}
+#bank-assistant .fund-calendar-manage,#bank-assistant .fund-calendar-evidence{border-top:1px solid #eee;padding-top:11px;margin:12px 0 0}#bank-assistant .fund-calendar-manage>summary,#bank-assistant .fund-calendar-evidence>summary{font-size:11px;color:#777}.fund-calendar-evidence table{width:100%;border-collapse:collapse;font-size:10px;line-height:1.7;margin-top:12px;font-variant-numeric:tabular-nums}.fund-calendar-evidence th{font-weight:500;color:#888;border-bottom:1px solid #eee;padding:7px 0;text-align:left}.fund-calendar-evidence td{padding:7px 0;border-bottom:1px solid #f4f4f4;color:#666}.fund-calendar-evidence th:not(:first-child),.fund-calendar-evidence td:not(:first-child){text-align:right}
+.fund-calendar-subscription{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;font-size:10px;color:#8b8b8b}#bank-assistant .fund-calendar-subscription>button{margin:0;border:0;background:none;padding:5px 0;font-size:10px;color:#666}.fund-calendar-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:11px;padding-top:12px;border-top:1px solid #eee;color:#999;font-size:10px}#bank-assistant .fund-calendar-footer>button{margin:0;padding:0;font-size:11px;color:#666;white-space:nowrap}
+@media(max-width:600px){#bank-assistant .fund-calendar-card{padding:14px;border-radius:14px}.fund-calendar-stat{padding:11px 10px;gap:6px}.fund-calendar-stats{gap:7px}.fund-calendar-actions{gap:7px}.fund-calendar-period{font-size:10px}.fund-calendar-legend{gap:10px}#bank-assistant .fund-calendar-ranges button{padding:5px 9px}.fund-calendar-chart{margin-top:15px}.fund-calendar-item-main{gap:8px}}
+/* Continuing service cards: at most three primary items, optional detail below. */
+.service-followup-card{max-width:640px;padding:18px!important;border:1px solid #e5e5e5;border-radius:18px;background:#fff;line-height:1.65}
+.service-followup-row{padding:14px 0;border-bottom:1px solid #eee}
+.service-followup-row:last-child{border-bottom:0}
+.service-followup-card button{margin:6px 8px 4px 0;min-height:36px}
+.service-followup-card details{margin:8px 0}
+.service-followup-card summary{cursor:pointer;color:#666;font-size:13px}
+.service-followup-card .service-warning{color:#a55712}
+.service-followup-card progress{width:100%;height:10px;accent-color:#343434}
+.service-followup-card .insight-note{margin:6px 0!important;font-size:13px!important;color:#666}
+.service-reminders-card .service-followup-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 0}
+.service-reminders-card .service-followup-row>strong,.service-reminders-card .service-followup-row>.insight-note{grid-column:1}
+.service-reminders-card .service-followup-row>button{grid-column:2;grid-row:1 / span 2;margin:0}
+.service-reminders-card .service-followup-row>details{grid-column:1 / -1;margin:4px 0}

@@ -1,0 +1,4 @@
+# Runtime and Python tests use only the Python standard library.
+# Python 3.11+ recommended; no pip packages required.
+# Node.js 20+ is used only for JavaScript checks/tests.
+# The optional judge GUI uses Tkinter (Tcl/Tk option in the Windows Python installer).

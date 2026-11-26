@@ -1,0 +1,28 @@
+{
+  "version": "conversation-p0-v1",
+  "policy": "dev可用于修复；holdout在完成开发后首次运行，若据此修复则后续结果仅作回归，保留首次报告。全部使用虚构数据。",
+  "dev": [
+    {"id":"D01","setup":"wealth","turns":[{"input":"为什么推荐这几款？","topic":"wealth_explanation"},{"input":"不想锁定，灵活一点","preferences":{"liquidity":"flexible"}}]},
+    {"id":"D02","setup":"wealth","turns":[{"input":"为什么不是稳享30天？","topic":"wealth_explanation","contains":"稳享30天"}]},
+    {"id":"D03","setup":"wealth","turns":[{"input":"安心现金什么时候能拿回来？","topic":"wealth_explanation","contains":"模拟"}]},
+    {"id":"D04","setup":"wealth","turns":[{"input":"我可以等赎回到账，但是不要锁定","preferences":{"liquidity":"flexible"}}]},
+    {"id":"D05","setup":"wealth","turns":[{"input":"金额太高，少放一点","contains":"多少"},{"input":"五千块吧","preferences":{"budget_fen":500000}}]},
+    {"id":"D06","setup":"wealth","turns":[{"input":"查询余额","topic":"balance"},{"input":"继续刚才的理财规划","preferences":{"budget_fen":2000000,"days":90}}]},
+    {"id":"D07","setup":"analysis_clarify","turns":[{"input":"消费","report":true}]},
+    {"id":"D08","setup":"wealth","turns":[{"input":"这几款收益哪个高？","topic":"wealth_explanation","contains":"虚构"}]}
+  ],
+  "holdout": [
+    {"id":"H01","setup":"wealth","turns":[{"input":"给我讲讲选这几款的理由呗","topic":"wealth_explanation"},{"input":"那别锁着了，我想灵活点","preferences":{"liquidity":"flexible","budget_fen":2000000}}]},
+    {"id":"H02","setup":"wealth","turns":[{"input":"安心现金跟稳享30天差在哪儿？","topic":"wealth_explanation","contains":"稳享30天"},{"input":"后面那个什么时候能用钱？","topic":"wealth_explanation","contains":"稳享30天"}]},
+    {"id":"H03","setup":"wealth","turns":[{"input":"先查一下我卡里的余额","topic":"balance"},{"input":"接着刚才那个理财说","preferences":{"budget_fen":2000000,"days":90}}]},
+    {"id":"H04","setup":"wealth","turns":[{"input":"少投一点吧","contains":"多少"},{"input":"三千元就行","preferences":{"budget_fen":300000}}]},
+    {"id":"H05","setup":"wealth","turns":[{"input":"我不是要办赎回，就是问安心现金多久能到账","topic":"wealth_explanation","contains":"安心现金"}]},
+    {"id":"H06","setup":"wealth","turns":[{"input":"先不买了，退出理财规划","closed":true},{"input":"查询余额","topic":"balance"}]},
+    {"id":"H07","setup":"analysis_clarify","turns":[{"input":"先看看支出这块吧","report":true}]},
+    {"id":"H08","setup":"wealth","turns":[{"input":"不要求保本，亏一点能接受","preferences":{"accept_loss":true}}]},
+    {"id":"H09","setup":"wealth","turns":[{"input":"预留八千，别动这部分","preferences":{"reserve_fen":800000,"budget_fen":2000000}}]},
+    {"id":"H10","setup":"wealth","turns":[{"input":"这几款的年化收益率也说一下","topic":"wealth_explanation","contains":"虚构"}]},
+    {"id":"H11","setup":"wealth","turns":[{"input":"为什么不能选宽基指数？","topic":"wealth_explanation","contains":"宽基指数"}]},
+    {"id":"H12","setup":"wealth","turns":[{"input":"你说的这个推荐，是不是保证赚钱？","topic":"wealth_explanation","contains":"不保本"}]}
+  ]
+}

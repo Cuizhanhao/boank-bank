@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1480" viewBox="0 0 2200 1480">
+<rect width="100%" height="100%" fill="white"/>
+<text x="60" y="74" font-family="Microsoft YaHei, sans-serif" font-size="49" font-weight="700" fill="#263442">泊岸客银行智能体系统架构</text>
+<text x="62" y="119" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#576572">模型负责理解与规划   工具提供事实   服务端控制授权与执行</text>
+<rect x="60" y="155" width="1620" height="185" rx="12" fill="#EEF3F8" stroke="#CAD3DB" stroke-width="2"/>
+<text x="82" y="197" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#637D93">01</text>
+<text x="130" y="199" font-family="Microsoft YaHei, sans-serif" font-size="33" font-weight="700" fill="#263442">用户交互层</text>
+<rect x="60" y="395" width="1620" height="245" rx="12" fill="#EEF3F8" stroke="#CAD3DB" stroke-width="2"/>
+<text x="82" y="437" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#637D93">02</text>
+<text x="130" y="439" font-family="Microsoft YaHei, sans-serif" font-size="33" font-weight="700" fill="#263442">智能体调度层</text>
+<rect x="60" y="700" width="1620" height="245" rx="12" fill="#F3F5F6" stroke="#CAD3DB" stroke-width="2"/>
+<text x="82" y="742" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#637D93">03</text>
+<text x="130" y="744" font-family="Microsoft YaHei, sans-serif" font-size="33" font-weight="700" fill="#263442">核心能力层</text>
+<rect x="60" y="1005" width="1620" height="185" rx="12" fill="#F3F5F6" stroke="#CAD3DB" stroke-width="2"/>
+<text x="82" y="1047" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#637D93">04</text>
+<text x="130" y="1049" font-family="Microsoft YaHei, sans-serif" font-size="33" font-weight="700" fill="#263442">数据安全层</text>
+<rect x="88" y="213" width="362" height="115" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="104" y="252" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">需求输入</text>
+<text x="104" y="288" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">文字对话 · 长按语音</text>
+<text x="104" y="317" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">图片OCR · 提取后核对</text>
+<rect x="476" y="213" width="362" height="115" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="492" y="252" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">业务交互</text>
+<text x="492" y="288" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">确认与验证卡 · 下一步</text>
+<text x="492" y="317" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">可修改 · 暂停 · 返回对话</text>
+<rect x="864" y="213" width="362" height="115" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="880" y="252" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">结果展示</text>
+<text x="880" y="288" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">账单明细与图表 · 资金日历</text>
+<text x="880" y="317" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">校验后渐显 · 凭证与依据</text>
+<rect x="1252" y="213" width="400" height="115" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="1268" y="252" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">持续服务入口</text>
+<text x="1268" y="288" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">提醒中心 · 目标进度</text>
+<text x="1268" y="317" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">人工回复 · 操作协助</text>
+<rect x="88" y="451" width="362" height="115" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="104" y="490" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">会话与意图路由</text>
+<text x="104" y="526" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">省略承接 · 改口 · 恢复</text>
+<text x="104" y="555" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">明确入口可走本地工具</text>
+<rect x="476" y="451" width="362" height="115" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="492" y="490" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">模型规划器</text>
+<text x="492" y="526" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">云API / 本地Ollama</text>
+<text x="492" y="555" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">JSON提案 · 解释与追问</text>
+<rect x="864" y="451" width="362" height="115" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="880" y="490" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">计划校验与DAG执行</text>
+<text x="880" y="526" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">工具白名单 · 参数 · 依赖</text>
+<text x="880" y="555" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">完成节点保留 · 失败可恢复</text>
+<rect x="1252" y="451" width="400" height="115" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="1268" y="490" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">回答校验与衔接</text>
+<text x="1268" y="526" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">金额引用 · 来源与状态核验</text>
+<text x="1268" y="555" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">保持对象和日期 · 继续办理</text>
+<polyline points="451,507 471,507" fill="none" stroke="#536C82" stroke-width="3"/>
+<polygon points="471,507 461,501 461,513" fill="#536C82"/>
+<polyline points="839,507 859,507" fill="none" stroke="#536C82" stroke-width="3"/>
+<polygon points="859,507 849,501 849,513" fill="#536C82"/>
+<polyline points="1227,507 1247,507" fill="none" stroke="#536C82" stroke-width="3"/>
+<polygon points="1247,507 1237,501 1237,513" fill="#536C82"/>
+<text x="103" y="617" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#506578">工具观察 → 事实回传 → 再规划；最多3轮、6次观察、8个节点，超限停止</text>
+<rect x="88" y="760" width="362" height="115" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="104" y="799" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">银行业务工具</text>
+<text x="104" y="835" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">转账 · 账单 · 理财申赎</text>
+<text x="104" y="864" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">卡片 · 订阅 · AA与预约</text>
+<rect x="476" y="760" width="362" height="115" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="492" y="799" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">分析与计算工具</text>
+<text x="492" y="835" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">消费洞察 · 资金缺口</text>
+<text x="492" y="864" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">赎回到账核验 · 受限计算</text>
+<rect x="864" y="760" width="362" height="115" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="880" y="799" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">知识与个性化</text>
+<text x="880" y="835" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">BM25＋概念检索 → RRF</text>
+<text x="880" y="864" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">来源校验 · 确认偏好与目标</text>
+<rect x="1252" y="760" width="400" height="115" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="1268" y="799" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">持续服务与人工处理</text>
+<text x="1268" y="835" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">本金变化 · 目标跟进 · 提醒</text>
+<text x="1268" y="864" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">独立工作台 · 仅提交意见</text>
+<text x="103" y="923" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="400" fill="#506578">确定性工具负责统计、计算和业务规则；模型不直接写账、不替用户授权</text>
+<rect x="88" y="1063" width="490" height="115" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="104" y="1102" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">业务事实与状态</text>
+<text x="104" y="1138" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">SQLite：账本 · 持仓 · 方案 · 预约</text>
+<text x="104" y="1167" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">会话条件 · 偏好关系 · 提醒 · 工单</text>
+<rect x="602" y="1063" width="490" height="115" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="618" y="1102" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">交易一致性</text>
+<text x="618" y="1138" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">LocalBankAdapter · 幂等回执</text>
+<text x="618" y="1167" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">本地事务回滚 · 已入账交易不自动撤销</text>
+<rect x="1116" y="1063" width="536" height="115" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="1132" y="1102" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">统一安全约束</text>
+<text x="1132" y="1138" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">会话与接口防护 · 脱敏 · 资源隔离</text>
+<text x="1132" y="1167" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">错误熔断 · 哈希链审计 · 受控恢复</text>
+<polyline points="268,341 268,394" fill="none" stroke="#536C82" stroke-width="3"/>
+<polygon points="268,394 262,384 274,384" fill="#536C82"/>
+<text x="300" y="375" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">需求与补充条件</text>
+<polyline points="1040,395 1040,341" fill="none" stroke="#278076" stroke-width="3"/>
+<polygon points="1040,341 1034,351 1046,351" fill="#278076"/>
+<text x="1070" y="375" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#278076">答复 / 核对 / 下一步</text>
+<polyline points="657,640 657,699" fill="none" stroke="#536C82" stroke-width="3"/>
+<polygon points="657,699 651,689 663,689" fill="#536C82"/>
+<text x="345" y="675" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">经过校验的工具调用</text>
+<polyline points="1040,699 1040,640" fill="none" stroke="#278076" stroke-width="3"/>
+<polygon points="1040,640 1034,650 1046,650" fill="#278076"/>
+<text x="1068" y="675" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#278076">工具事实返回调度层</text>
+<polyline points="268,946 268,1004" fill="none" stroke="#536C82" stroke-width="3"/>
+<polygon points="268,1004 262,994 274,994" fill="#536C82"/>
+<text x="301" y="981" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">读写本地事实</text>
+<polyline points="1040,1004 1040,946" fill="none" stroke="#278076" stroke-width="3"/>
+<polygon points="1040,946 1034,956 1046,956" fill="#278076"/>
+<text x="1070" y="981" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#278076">凭证与状态</text>
+<rect x="1730" y="155" width="410" height="790" rx="12" fill="#FFFCF6" stroke="#D8BD91" stroke-width="2"/>
+<text x="1755" y="209" font-family="Microsoft YaHei, sans-serif" font-size="33" font-weight="700" fill="#263442">授权与执行闸门</text>
+<text x="1755" y="253" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#263442">约束所有业务工具调用</text>
+<text x="1755" y="320" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#287B61">绿色  自动查询</text>
+<text x="1755" y="361" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">余额 · 账单分析等</text>
+<text x="1755" y="446" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#9E6C12">黄色  明确确认</text>
+<text x="1755" y="487" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">小额转账 · 订阅查询/取消</text>
+<text x="1755" y="572" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#AD4E46">红色  强验证演示</text>
+<text x="1755" y="613" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#263442">大额转账 · 申赎 · 改密等</text>
+<text x="1755" y="699" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">执行前再次检查</text>
+<text x="1755" y="744" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#263442">余额与限额 · 测评适配</text>
+<text x="1755" y="781" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#263442">授权绑定 · 过期与重放</text>
+<text x="1755" y="818" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#263442">失败锁定 · 请求幂等</text>
+<text x="1755" y="879" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#9E6C12">未通过 → 停止并返回原因</text>
+<polyline points="1680,606 1710,606 1710,260 1730,260" fill="none" stroke="#9E6C12" stroke-width="3"/>
+<polygon points="1730,260 1720,254 1720,266" fill="#9E6C12"/>
+<text x="1710" y="979" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="400" fill="#9E6C12">通过授权后才执行资金变更</text>
+<polyline points="1935,945 1935,995 1645,995 1645,1005" fill="none" stroke="#9E6C12" stroke-width="3"/>
+<polygon points="1645,1005 1639,995 1651,995" fill="#9E6C12"/>
+<rect x="1730" y="1005" width="410" height="185" rx="12" fill="#F7F8FA" stroke="#94A2AD" stroke-width="2" stroke-dasharray="9 7"/>
+<text x="1755" y="1050" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="700" fill="#263442">真实银行接入边界</text>
+<text x="1755" y="1090" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#263442">尚未接入，当前只做本地模拟</text>
+<text x="1755" y="1123" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#263442">待接：实名授权 · 正式多因子</text>
+<text x="1755" y="1156" font-family="Microsoft YaHei, sans-serif" font-size="23" font-weight="400" fill="#263442">回调验签 · 对账补偿 · 实际结算</text>
+<polyline points="1680,1140 1730,1140" fill="none" stroke="#94A2AD" stroke-width="3" stroke-dasharray="8 7"/>
+<polygon points="1730,1140 1720,1134 1720,1146" fill="#94A2AD"/>
+<text x="65" y="1261" font-family="Microsoft YaHei, sans-serif" font-size="31" font-weight="700" fill="#263442">闭环示例</text>
+<text x="250" y="1263" font-family="Microsoft YaHei, sans-serif" font-size="29" font-weight="400" fill="#263442">“查余额，再把十分之一转给房东”</text>
+<rect x="60" y="1290" width="320" height="66" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="74" y="1330" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#263442">查询可用余额</text>
+<polyline points="382,1324 407,1324" fill="none" stroke="#536C82" stroke-width="3"/>
+<polygon points="407,1324 397,1318 397,1330" fill="#536C82"/>
+<rect x="410" y="1290" width="320" height="66" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="424" y="1330" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#263442">工具计算金额</text>
+<polyline points="732,1324 757,1324" fill="none" stroke="#536C82" stroke-width="3"/>
+<polygon points="757,1324 747,1318 747,1330" fill="#536C82"/>
+<rect x="760" y="1290" width="320" height="66" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="774" y="1330" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#263442">核对收款人与金额</text>
+<polyline points="1082,1324 1107,1324" fill="none" stroke="#536C82" stroke-width="3"/>
+<polygon points="1107,1324 1097,1318 1097,1330" fill="#536C82"/>
+<rect x="1110" y="1290" width="320" height="66" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="1124" y="1330" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#263442">确认并按级别验证</text>
+<polyline points="1432,1324 1457,1324" fill="none" stroke="#536C82" stroke-width="3"/>
+<polygon points="1457,1324 1447,1318 1447,1330" fill="#536C82"/>
+<rect x="1460" y="1290" width="320" height="66" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="1474" y="1330" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#263442">记账及凭证核验</text>
+<polyline points="1782,1324 1807,1324" fill="none" stroke="#536C82" stroke-width="3"/>
+<polygon points="1807,1324 1797,1318 1797,1330" fill="#536C82"/>
+<rect x="1810" y="1290" width="320" height="66" rx="12" fill="#FFFFFF" stroke="#CAD3DB" stroke-width="2"/>
+<text x="1824" y="1330" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#263442">返回结果与后续入口</text>
+<text x="65" y="1427" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="400" fill="#66727D">实线：当前已实现关系    虚线：待接入能力    所有资金、产品及验证码均为演示数据</text>
+</svg>

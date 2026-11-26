@@ -1,0 +1,378 @@
+{
+  "format": "boanke-knowledge-v1",
+  "documents": [
+    {
+      "id": "password-help",
+      "title": "密码遗忘办理提示",
+      "topic": "password",
+      "source_file": "banking_guidance.py",
+      "source_sha256": "594895062081605ce56485328d1b6a1f4071be06b04036bb0d8286b4b5e8ad41",
+      "scope": "general",
+      "version": "2026-11-02.1",
+      "reviewed_at": "2026-11-02",
+      "review_by": "2027-02-02",
+      "sections": [
+        {
+          "id": "1",
+          "title": "区分密码类型",
+          "text": "忘记密码时，先区分手机银行登录密码和银行卡交易、取款密码，再通过发卡行官方渠道核实对应的找回或重置流程。",
+          "keywords": "密码忘了 忘记密码 登录不了 怎么办",
+          "facets": []
+        },
+        {
+          "id": "2",
+          "title": "办理边界",
+          "text": "本系统未接入真实银行卡密码重置；具体身份核验方式以发卡行要求为准，请勿在聊天中发送密码、验证码、完整卡号或证件照片。",
+          "keywords": "重置密码 找回密码 核验",
+          "facets": []
+        }
+      ]
+    },
+    {
+      "id": "redeem",
+      "title": "模拟理财赎回规则",
+      "topic": "redemption",
+      "source_file": "bank_v2.py",
+      "source_sha256": "944617d766d99c88ac7a26cebf8b16463826905d196892b0efedefbddb89a3e8",
+      "scope": "simulator",
+      "version": "2026-11-02.1",
+      "reviewed_at": "2026-11-02",
+      "review_by": "2027-02-02",
+      "sections": [
+        {
+          "id": "1",
+          "title": "申请条件",
+          "text": "模拟产品须满足最低持有期且有足够可赎回持仓，才能申请赎回；具体条件需要查询当前产品和持仓，不能仅凭产品名称判断。",
+          "keywords": "提前赎回 能不能赎回 锁定期 封闭期",
+          "facets": [
+            "持有"
+          ]
+        },
+        {
+          "id": "2",
+          "title": "到账与例外",
+          "text": "模拟赎回受理后会转入待结算，按对应产品的结算天数计算预计到账；服务需要运行才能处理结算，预计日期不等于实际到账。",
+          "keywords": "几天 多久 到账 钱回来 结算",
+          "facets": [
+            "到账"
+          ]
+        },
+        {
+          "id": "3",
+          "title": "取消范围",
+          "text": "模拟赎回在尚未结算且满足取消条件时，可以取消待结算任务并恢复相应持仓；已入账的赎回不能通过取消任务重复恢复持仓。",
+          "keywords": "取消赎回 撤销 恢复持仓",
+          "facets": [
+            "退款"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "settlement",
+      "title": "模拟到账日计算说明",
+      "topic": "redemption",
+      "source_file": "settlement_rules.py",
+      "source_sha256": "5354ff5a1019a64cd8f5a2d07e026287197979045340572ef52b6c134ee0a0f5",
+      "scope": "simulator",
+      "version": "2026-11-02.1",
+      "reviewed_at": "2026-11-02",
+      "review_by": "2027-02-02",
+      "sections": [
+        {
+          "id": "1",
+          "title": "日期口径",
+          "text": "本原型按产品配置的自然日结算天数计算预计到账；不包含真实银行的交易截止时间和节假日清算规则，不能据此保证真实到账日期。",
+          "keywords": "到账时间 自然日 工作日 节假日 周末",
+          "facets": [
+            "到账"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fees",
+      "title": "产品费用查询边界",
+      "topic": "redemption",
+      "source_file": "banking_guidance.py",
+      "source_sha256": "594895062081605ce56485328d1b6a1f4071be06b04036bb0d8286b4b5e8ad41",
+      "scope": "general",
+      "version": "2026-11-02.1",
+      "reviewed_at": "2026-11-02",
+      "review_by": "2027-02-02",
+      "sections": [
+        {
+          "id": "1",
+          "title": "具体费用",
+          "text": "产品费用、赎回费率和办理期限可能因银行、产品及持有时间而异；需要核对对应产品的有效说明，缺少依据时不能直接给出具体数值。",
+          "keywords": "手续费 费用 收费 费率 赎回费",
+          "facets": [
+            "费用",
+            "到账"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "risk",
+      "title": "风险测评与适当性",
+      "topic": "assessment",
+      "source_file": "docs/user-profile.md",
+      "source_sha256": "a1f5f0b0a9669f02a26c55a2b145904dfbd9ef7c5e235bdb680128331cef43b2",
+      "scope": "simulator",
+      "version": "2026-11-02.1",
+      "reviewed_at": "2026-11-02",
+      "review_by": "2027-02-02",
+      "sections": [
+        {
+          "id": "1",
+          "title": "购买前检查",
+          "text": "本系统在理财筛选和办理时检查有效风险测评、产品风险上限、起购要求、持有期和赎回等待条件；保存的偏好不能提高风险测评等级或授权自动申购。",
+          "keywords": "风险测评 为什么 要做 测评等级",
+          "facets": [
+            "测评"
+          ]
+        },
+        {
+          "id": "2",
+          "title": "目标与风险",
+          "text": "理财安排会结合用户确认的用款目标和当前条件；资金预留只作为建议参考，不等于冻结资金，也不代表购买授权。",
+          "keywords": "测评 理财规划 目标",
+          "facets": [
+            "测评"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subscription",
+      "title": "订阅与代扣规则",
+      "topic": "subscription",
+      "source_file": "bank_v2.py",
+      "source_sha256": "944617d766d99c88ac7a26cebf8b16463826905d196892b0efedefbddb89a3e8",
+      "scope": "simulator",
+      "version": "2026-11-02.1",
+      "reviewed_at": "2026-11-02",
+      "review_by": "2027-02-02",
+      "sections": [
+        {
+          "id": "1",
+          "title": "确认查询和取消",
+          "text": "模拟订阅查询和取消均需要用户确认；查看订阅后可选择具体协议申请取消，取消前应核对协议与费用。",
+          "keywords": "订阅 查询 确认 自动续费 取消 流程",
+          "facets": []
+        }
+      ]
+    },
+    {
+      "id": "refund",
+      "title": "取消订阅与退款的区别",
+      "topic": "subscription",
+      "source_file": "agent.py",
+      "source_sha256": "0b8f11d0b0b304bbdbcf04c189b7ba7f25f410ca421dcaf0c0da98e27871178f",
+      "scope": "simulator",
+      "version": "2026-11-02.1",
+      "reviewed_at": "2026-11-02",
+      "review_by": "2027-02-02",
+      "sections": [
+        {
+          "id": "1",
+          "title": "历史扣款",
+          "text": "取消订阅用于停止后续模拟代扣，不会退还已经扣除的费用；实际退款需核对商户协议并向商户申请。",
+          "keywords": "订阅 自动续费 退款 退钱 已经扣钱 区别",
+          "facets": [
+            "退款"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "statement",
+      "title": "流水打印说明",
+      "topic": "statement",
+      "source_file": "banking_guidance.py",
+      "source_sha256": "594895062081605ce56485328d1b6a1f4071be06b04036bb0d8286b4b5e8ad41",
+      "scope": "general",
+      "version": "2026-11-02.1",
+      "reviewed_at": "2026-11-02",
+      "review_by": "2027-02-02",
+      "sections": [
+        {
+          "id": "1",
+          "title": "真实银行流水",
+          "text": "真实银行流水的开具渠道、材料、格式与时间范围需要向目标银行核实；本系统的模拟记录不能作为真实银行出具的流水证明。",
+          "keywords": "打印流水 导出流水 证明 材料 怎么办",
+          "facets": [
+            "导出"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bills",
+      "title": "查看与分析账单",
+      "topic": "bills",
+      "source_file": "bill_records.py",
+      "source_sha256": "0f600608531e7e842af602f26dd3760e2b9db02c59b9ea2758d6687f5094bedd",
+      "scope": "simulator",
+      "version": "2026-11-02.1",
+      "reviewed_at": "2026-11-02",
+      "review_by": "2027-02-02",
+      "sections": [
+        {
+          "id": "1",
+          "title": "明细与分析",
+          "text": "查看账单或流水会展示交易明细，未说明时间时默认近三个月，并提供全部、收入和支出筛选；分析请求进入独立的分析流程。",
+          "keywords": "查看账单 查看流水 收入 支出 分析 区别",
+          "facets": []
+        },
+        {
+          "id": "2",
+          "title": "统计口径",
+          "text": "账单明细中的支出包含转账和申购等出账，消费分析另按消费流水统计；本地记录可能不完整，不能据此推断全部消费或必要开支。",
+          "keywords": "账单 支出 消费 统计 口径 为什么",
+          "facets": []
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "模型数据使用与隐私",
+      "topic": "privacy",
+      "source_file": "model_privacy.py",
+      "source_sha256": "94da5bd7fa8b3be202740a5200e6066d124c26d77c224c141a0757ddf0e8ac2e",
+      "scope": "simulator",
+      "version": "2026-11-02.1",
+      "reviewed_at": "2026-11-02",
+      "review_by": "2027-02-02",
+      "sections": [
+        {
+          "id": "1",
+          "title": "数据范围",
+          "text": "本系统支持仅本地、仅汇总和必要明细三种模型数据使用模式；仅本地模式阻止模型网络请求，仅汇总模式不发送历史对话正文或工具交易明细。",
+          "keywords": "隐私 上传 外传 数据 模型",
+          "facets": [
+            "隐私"
+          ]
+        },
+        {
+          "id": "2",
+          "title": "保护边界",
+          "text": "模型调用前会进行基础脱敏，但不能识别所有用户主动输入的秘密，也不代表模型服务商零留存；请勿在聊天中输入真实密码、验证码或密钥。",
+          "keywords": "脱敏 隐私 保护 密码 数据 留存",
+          "facets": [
+            "隐私"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory",
+      "title": "长期画像与记忆说明",
+      "topic": "memory",
+      "source_file": "docs/user-profile.md",
+      "source_sha256": "a1f5f0b0a9669f02a26c55a2b145904dfbd9ef7c5e235bdb680128331cef43b2",
+      "scope": "simulator",
+      "version": "2026-11-02.1",
+      "reviewed_at": "2026-11-02",
+      "review_by": "2027-02-02",
+      "sections": [
+        {
+          "id": "1",
+          "title": "确认保存",
+          "text": "长期画像只保存用户明确确认的结构化偏好和目标，与聊天记录分开存储；模型没有直接写画像的工具，清空聊天不会自动删除已保存画像。",
+          "keywords": "画像 记忆 记住 保存 清空聊天",
+          "facets": [
+            "记忆"
+          ]
+        },
+        {
+          "id": "2",
+          "title": "失效和更新",
+          "text": "保存的偏好有有效期，过期或被删除后不再参与建议；本次明确条件优先于长期偏好，用户可关闭画像使用或清空已保存资料。",
+          "keywords": "偏好 到期 过期 删除 关闭",
+          "facets": [
+            "记忆"
+          ]
+        },
+        {
+          "id": "3",
+          "title": "演示边界",
+          "text": "当前为公共演示账户，画像由演示访客共享，应使用虚构资料；数据库没有额外的应用层加密，依赖本机访问权限保护。",
+          "keywords": "隐私 画像 共享 演示",
+          "facets": [
+            "记忆",
+            "隐私"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "title": "转账核对与验证",
+      "topic": "transfer",
+      "source_file": "bank_v2.py",
+      "source_sha256": "944617d766d99c88ac7a26cebf8b16463826905d196892b0efedefbddb89a3e8",
+      "scope": "simulator",
+      "version": "2026-11-02.1",
+      "reviewed_at": "2026-11-02",
+      "review_by": "2027-02-02",
+      "sections": [
+        {
+          "id": "1",
+          "title": "收款人核对",
+          "text": "新增收款人不等于可信收款人，熟人身份也不代表交易无风险；转账前应通过可靠渠道核对账户、金额和用途。",
+          "keywords": "陌生人 熟人 转账 核对",
+          "facets": []
+        },
+        {
+          "id": "2",
+          "title": "验证要求",
+          "text": "本原型对陌生收款人、预约转账等敏感业务采用强验证；最终验证要求以当前操作卡片和执行前的后端校验为准。",
+          "keywords": "转账 验证码 为什么 预约",
+          "facets": []
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "title": "卡片限制与挂失说明",
+      "topic": "card",
+      "source_file": "banking_guidance.py",
+      "source_sha256": "594895062081605ce56485328d1b6a1f4071be06b04036bb0d8286b4b5e8ad41",
+      "scope": "general",
+      "version": "2026-11-02.1",
+      "reviewed_at": "2026-11-02",
+      "review_by": "2027-02-02",
+      "sections": [
+        {
+          "id": "1",
+          "title": "业务区分",
+          "text": "风控限制、司法冻结和非柜面限制不等于银行卡挂失，不能用解挂或调整限额替代；应向发卡行官方渠道核实原因和处理方式。",
+          "keywords": "冻结 限额 挂失 限制 解冻",
+          "facets": []
+        }
+      ]
+    },
+    {
+      "id": "products",
+      "title": "理财风险与收益说明",
+      "topic": "product",
+      "source_file": "banking_guidance.py",
+      "source_sha256": "594895062081605ce56485328d1b6a1f4071be06b04036bb0d8286b4b5e8ad41",
+      "scope": "general",
+      "version": "2026-11-02.1",
+      "reviewed_at": "2026-11-02",
+      "review_by": "2027-02-02",
+      "sections": [
+        {
+          "id": "1",
+          "title": "输出边界",
+          "text": "缺少目标银行或具体产品的有效资料时，不能承诺保本、收益或到账，也不能把一般说明当作已核实的产品规则。",
+          "keywords": "保本 收益 亏损 投资 产品",
+          "facets": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "password-help.1": {
+    "text": "忘记密码时，先区分手机银行登录密码和银行卡交易、取款密码，再通过发卡行官方渠道核实对应的找回或重置流程。",
+    "source_file": "banking_guidance.py",
+    "source_sha256": "594895062081605ce56485328d1b6a1f4071be06b04036bb0d8286b4b5e8ad41",
+    "scope": "general"
+  },
+  "password-help.2": {
+    "text": "本系统未接入真实银行卡密码重置；具体身份核验方式以发卡行要求为准，请勿在聊天中发送密码、验证码、完整卡号或证件照片。",
+    "source_file": "banking_guidance.py",
+    "source_sha256": "594895062081605ce56485328d1b6a1f4071be06b04036bb0d8286b4b5e8ad41",
+    "scope": "general"
+  },
+  "redeem.1": {
+    "text": "模拟产品须满足最低持有期且有足够可赎回持仓，才能申请赎回；具体条件需要查询当前产品和持仓，不能仅凭产品名称判断。",
+    "source_file": "bank_v2.py",
+    "source_sha256": "944617d766d99c88ac7a26cebf8b16463826905d196892b0efedefbddb89a3e8",
+    "scope": "simulator"
+  },
+  "redeem.2": {
+    "text": "模拟赎回受理后会转入待结算，按对应产品的结算天数计算预计到账；服务需要运行才能处理结算，预计日期不等于实际到账。",
+    "source_file": "bank_v2.py",
+    "source_sha256": "944617d766d99c88ac7a26cebf8b16463826905d196892b0efedefbddb89a3e8",
+    "scope": "simulator"
+  },
+  "redeem.3": {
+    "text": "模拟赎回在尚未结算且满足取消条件时，可以取消待结算任务并恢复相应持仓；已入账的赎回不能通过取消任务重复恢复持仓。",
+    "source_file": "bank_v2.py",
+    "source_sha256": "944617d766d99c88ac7a26cebf8b16463826905d196892b0efedefbddb89a3e8",
+    "scope": "simulator"
+  },
+  "settlement.1": {
+    "text": "本原型按产品配置的自然日结算天数计算预计到账；不包含真实银行的交易截止时间和节假日清算规则，不能据此保证真实到账日期。",
+    "source_file": "settlement_rules.py",
+    "source_sha256": "5354ff5a1019a64cd8f5a2d07e026287197979045340572ef52b6c134ee0a0f5",
+    "scope": "simulator"
+  },
+  "fees.1": {
+    "text": "产品费用、赎回费率和办理期限可能因银行、产品及持有时间而异；需要核对对应产品的有效说明，缺少依据时不能直接给出具体数值。",
+    "source_file": "banking_guidance.py",
+    "source_sha256": "594895062081605ce56485328d1b6a1f4071be06b04036bb0d8286b4b5e8ad41",
+    "scope": "general"
+  },
+  "risk.1": {
+    "text": "本系统在理财筛选和办理时检查有效风险测评、产品风险上限、起购要求、持有期和赎回等待条件；保存的偏好不能提高风险测评等级或授权自动申购。",
+    "source_file": "docs/user-profile.md",
+    "source_sha256": "f700712c37a17850bf3da3700fba0d7f48dc4f1f8c69ce06747921fcd9caad96",
+    "scope": "simulator"
+  },
+  "risk.2": {
+    "text": "理财安排会结合用户确认的用款目标和当前条件；资金预留只作为建议参考，不等于冻结资金，也不代表购买授权。",
+    "source_file": "docs/user-profile.md",
+    "source_sha256": "f700712c37a17850bf3da3700fba0d7f48dc4f1f8c69ce06747921fcd9caad96",
+    "scope": "simulator"
+  },
+  "subscription.1": {
+    "text": "模拟订阅查询和取消均需要用户确认；查看订阅后可选择具体协议申请取消，取消前应核对协议与费用。",
+    "source_file": "bank_v2.py",
+    "source_sha256": "944617d766d99c88ac7a26cebf8b16463826905d196892b0efedefbddb89a3e8",
+    "scope": "simulator"
+  },
+  "refund.1": {
+    "text": "取消订阅用于停止后续模拟代扣，不会退还已经扣除的费用；实际退款需核对商户协议并向商户申请。",
+    "source_file": "agent.py",
+    "source_sha256": "78290a8daaaa9b27dcbd2ea605259bcc04def6974ec3c3eeaf0b3e79c0248d7b",
+    "scope": "simulator"
+  },
+  "statement.1": {
+    "text": "真实银行流水的开具渠道、材料、格式与时间范围需要向目标银行核实；本系统的模拟记录不能作为真实银行出具的流水证明。",
+    "source_file": "banking_guidance.py",
+    "source_sha256": "594895062081605ce56485328d1b6a1f4071be06b04036bb0d8286b4b5e8ad41",
+    "scope": "general"
+  },
+  "bills.1": {
+    "text": "查看账单或流水会展示交易明细，未说明时间时默认近三个月，并提供全部、收入和支出筛选；分析请求进入独立的分析流程。",
+    "source_file": "bill_records.py",
+    "source_sha256": "0f600608531e7e842af602f26dd3760e2b9db02c59b9ea2758d6687f5094bedd",
+    "scope": "simulator"
+  },
+  "bills.2": {
+    "text": "账单明细中的支出包含转账和申购等出账，消费分析另按消费流水统计；本地记录可能不完整，不能据此推断全部消费或必要开支。",
+    "source_file": "bill_records.py",
+    "source_sha256": "0f600608531e7e842af602f26dd3760e2b9db02c59b9ea2758d6687f5094bedd",
+    "scope": "simulator"
+  },
+  "privacy.1": {
+    "text": "本系统支持仅本地、仅汇总和必要明细三种模型数据使用模式；仅本地模式阻止模型网络请求，仅汇总模式不发送历史对话正文或工具交易明细。",
+    "source_file": "model_privacy.py",
+    "source_sha256": "77e5788b66c6a9fe3e36c7236acdab08fea61c391ffb2d7eb4ebe83048fc0558",
+    "scope": "simulator"
+  },
+  "privacy.2": {
+    "text": "模型调用前会进行基础脱敏，但不能识别所有用户主动输入的秘密，也不代表模型服务商零留存；请勿在聊天中输入真实密码、验证码或密钥。",
+    "source_file": "model_privacy.py",
+    "source_sha256": "77e5788b66c6a9fe3e36c7236acdab08fea61c391ffb2d7eb4ebe83048fc0558",
+    "scope": "simulator"
+  },
+  "memory.1": {
+    "text": "长期画像只保存用户明确确认的结构化偏好和目标，与聊天记录分开存储；模型没有直接写画像的工具，清空聊天不会自动删除已保存画像。",
+    "source_file": "docs/user-profile.md",
+    "source_sha256": "f700712c37a17850bf3da3700fba0d7f48dc4f1f8c69ce06747921fcd9caad96",
+    "scope": "simulator"
+  },
+  "memory.2": {
+    "text": "保存的偏好有有效期，过期或被删除后不再参与建议；本次明确条件优先于长期偏好，用户可关闭画像使用或清空已保存资料。",
+    "source_file": "docs/user-profile.md",
+    "source_sha256": "f700712c37a17850bf3da3700fba0d7f48dc4f1f8c69ce06747921fcd9caad96",
+    "scope": "simulator"
+  },
+  "memory.3": {
+    "text": "当前为公共演示账户，画像由演示访客共享，应使用虚构资料；数据库没有额外的应用层加密，依赖本机访问权限保护。",
+    "source_file": "docs/user-profile.md",
+    "source_sha256": "f700712c37a17850bf3da3700fba0d7f48dc4f1f8c69ce06747921fcd9caad96",
+    "scope": "simulator"
+  },
+  "transfer.1": {
+    "text": "新增收款人不等于可信收款人，熟人身份也不代表交易无风险；转账前应通过可靠渠道核对账户、金额和用途。",
+    "source_file": "bank_v2.py",
+    "source_sha256": "944617d766d99c88ac7a26cebf8b16463826905d196892b0efedefbddb89a3e8",
+    "scope": "simulator"
+  },
+  "transfer.2": {
+    "text": "本原型对陌生收款人、预约转账等敏感业务采用强验证；最终验证要求以当前操作卡片和执行前的后端校验为准。",
+    "source_file": "bank_v2.py",
+    "source_sha256": "944617d766d99c88ac7a26cebf8b16463826905d196892b0efedefbddb89a3e8",
+    "scope": "simulator"
+  },
+  "cards.1": {
+    "text": "风控限制、司法冻结和非柜面限制不等于银行卡挂失，不能用解挂或调整限额替代；应向发卡行官方渠道核实原因和处理方式。",
+    "source_file": "banking_guidance.py",
+    "source_sha256": "594895062081605ce56485328d1b6a1f4071be06b04036bb0d8286b4b5e8ad41",
+    "scope": "general"
+  },
+  "products.1": {
+    "text": "缺少目标银行或具体产品的有效资料时，不能承诺保本、收益或到账，也不能把一般说明当作已核实的产品规则。",
+    "source_file": "banking_guidance.py",
+    "source_sha256": "594895062081605ce56485328d1b6a1f4071be06b04036bb0d8286b4b5e8ad41",
+    "scope": "general"
+  }
+}

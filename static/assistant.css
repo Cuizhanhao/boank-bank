@@ -1,0 +1,114 @@
+/* Assistant presentation: no changes to authorization or execution controls. */
+#bank-assistant{border:1px solid #e3e3e3;border-radius:20px;background:#f9f9f9;box-shadow:0 12px 38px #34343410;overflow:hidden;height:calc(100dvh - 42px);max-height:850px}
+#bank-assistant .agent-head{padding:20px 18px;gap:12px;background:linear-gradient(120deg,#333333,#525252);border:0;color:white;flex-wrap:wrap}
+#bank-assistant .agent-icon{background:#ffffff18;border:1px solid #ffffff38;border-radius:12px;width:40px;height:40px;color:#ebebeb;font-size:24px;flex-shrink:0}
+#bank-assistant .agent-head h2{font-size:17px;letter-spacing:1px;color:white;margin:0}
+#bank-assistant .agent-head>div>span{font-size:11px;color:#d8d8d8;display:block;margin-top:3px}
+#bank-assistant .agent-head button{color:#f0f0f0;font-size:12px;min-height:32px;padding:4px 7px;border-radius:6px}
+#bank-assistant .agent-head #assistant-focus{margin-left:auto;border:1px solid #ffffff40}
+#bank-assistant .agent-head #handoff{margin-left:0}
+#bank-assistant .agent-disclaimer{padding:11px 18px;background:#f2f2f2;color:#5e5e5e;font-size:11px;line-height:1.6;border-bottom:1px solid #e5e5e5}
+.assistant-starters{display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 4px;flex-shrink:0}
+.assistant-starters button{border:1px solid #dfdfdf;border-radius:20px;background:white;color:#5e5e5e;padding:6px 11px;font-size:12px}
+#bank-assistant .messages{padding:18px 16px;min-height:150px;max-height:none;scrollbar-width:thin;scrollbar-color:#cdcdcd transparent;scroll-behavior:smooth}
+#bank-assistant .message{max-width:100%;margin:0 0 20px;padding:0;background:transparent;border:0;border-radius:0;color:#3a3a3a}
+#bank-assistant .message-label{display:flex;align-items:center;gap:7px;margin-bottom:7px;color:#6f6f6f;font-size:11px;letter-spacing:.5px}
+#bank-assistant .assistant-avatar{display:grid;place-items:center;width:22px;height:22px;background:#ebebeb;border-radius:7px;color:#525252;font-family:serif;font-size:14px}
+#bank-assistant .answer-body{background:#ffffff;border:1px solid #e7e7e7;border-radius:3px 14px 14px 14px;padding:15px 16px;box-shadow:0 3px 10px #3a3a3a04;overflow-wrap:anywhere}
+#bank-assistant .answer-heading{font-size:13px;color:#494949;display:block;margin:0 0 9px;font-weight:650}
+#bank-assistant .message p{font-size:14px;line-height:1.9;white-space:pre-wrap;margin:0}
+#bank-assistant .answer-paragraph+.answer-paragraph{margin-top:9px}
+.answer-list{list-style:disc;margin:0;padding:0 0 0 18px}
+.answer-list>li{padding:0 0 10px 3px;line-height:1.85;overflow-wrap:anywhere}
+.answer-list>li::marker{color:#737373;font-size:.8em}
+.answer-list>li+li{padding-top:10px;border-top:1px solid #f0f0f0}
+.answer-list>li:last-child{padding-bottom:0}
+#bank-assistant .answer-list .answer-paragraph{margin:0;white-space:pre-wrap}
+.receipt-summary{margin:12px 0}
+.receipt-summary .answer-paragraph{margin:0;font-size:12px;line-height:1.8;white-space:pre-wrap}
+#bank-assistant .answer-amount{font-weight:700;color:#4f4f4f;font-variant-numeric:tabular-nums}
+#bank-assistant .answer-reference{font-size:.92em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;color:#5f5f5f}
+#bank-assistant .message.user{margin-left:25px;display:flex;flex-direction:column;align-items:flex-end}
+#bank-assistant .message.user .answer-body{background:#ebebeb;border-color:#e0e0e0;border-radius:14px 3px 14px 14px;color:#373737;box-shadow:none}
+#bank-assistant .message.system .answer-body{background:#f8f8f8;border-color:#dfdfdf;color:#5b5b5b;font-size:12px;border-radius:10px}
+#bank-assistant .message.system .message-label{color:#6b6b6b}
+#bank-assistant #chat-form{padding:14px 16px 12px;background:#ffffff;border-top:1px solid #e7e7e7}
+#bank-assistant .input-wrap{background:#f8f8f8;border:1px solid #d6d6d6;border-radius:12px;padding:6px;align-items:flex-end;box-shadow:0 2px 5px #35353505}
+#bank-assistant .input-wrap:focus-within{border-color:#747474;box-shadow:0 0 0 3px #6b6b6b12}
+#bank-assistant textarea{font-size:14px;line-height:1.7;min-height:65px;max-height:150px;padding:8px;background:transparent;color:#3b3b3b;resize:vertical}
+#bank-assistant textarea::placeholder{color:#878787}
+#bank-assistant #send{width:37px;height:37px;border-radius:10px;font-size:22px;flex:0 0 37px;margin:3px;background:#525252}
+#bank-assistant .input-foot{font-size:11px;color:#7b7b7b;gap:10px;margin-top:8px;align-items:center}
+#bank-assistant #voice-open{font-size:12px;color:#5c5c5c;min-height:30px}
+#assistant-working{margin:0;padding:8px 18px;color:#686868;font-size:12px;background:#f3f3f3;flex-shrink:0}
+#bank-assistant #plan-container{padding:0 14px;max-height:46vh;scrollbar-width:thin;scrollbar-color:#c6c6c6 transparent}
+#bank-assistant #plan-container:empty{display:none}
+#bank-assistant .plan-card{background:#fdfdfd;border:1px solid #cdcdcd;border-radius:14px;padding:18px;margin:4px 0 16px;max-height:none}
+#bank-assistant .plan-card h3{font-size:16px;line-height:1.6;color:#424242;margin:12px 0}
+#bank-assistant .plan-card .badge{font-size:11px;padding:5px 9px;border-radius:5px}
+#bank-assistant .plan-detail{padding:9px 0;font-size:13px;gap:12px}
+#bank-assistant .plan-detail b{text-align:right;font-size:14px;overflow-wrap:anywhere}
+#bank-assistant .plan-card .notice,#bank-assistant .policy-explanation{font-size:12px;line-height:1.8;padding:12px;border-radius:8px}
+#bank-assistant .plan-card .muted,#bank-assistant .otp-code{font-size:11px;line-height:1.7}
+#bank-assistant .plan-card button{font-size:12px;min-height:38px}
+#bank-assistant .plan-buttons{flex-wrap:wrap}
+#bank-assistant .dag{padding:12px;background:#f6f6f6;border:1px solid #e6e6e6;border-radius:9px;margin:12px 0;font-size:12px;line-height:1.6}
+#bank-assistant .dag-node{padding:5px 0;color:#6e6e6e}
+#bank-assistant .dag-node.done{color:#5d5d5d}
+#bank-assistant .dag-node.waiting{color:#6d6d6d;font-weight:600}
+#assistant-focus-dialog{width:min(850px,calc(100% - 40px));height:min(920px,calc(100dvh - 40px));max-height:calc(100dvh - 40px);padding:0;border:0;border-radius:20px;background:#f9f9f9;overflow:hidden}
+#assistant-focus-dialog::backdrop{background:#282828b3;backdrop-filter:blur(4px)}
+#assistant-focus-dialog #bank-assistant{display:flex;position:static;width:100%;height:100%;max-height:none;margin:0;border:0;box-shadow:none}
+#assistant-focus-dialog .messages{flex:1 1 150px;padding:24px 36px}
+#assistant-focus-dialog #plan-container{padding:0 36px;max-height:43%;flex:0 1 auto}
+#assistant-focus-dialog #chat-form{padding:16px 36px}
+#assistant-focus-dialog .assistant-starters{padding-left:36px}
+#assistant-focus-dialog #assistant-close{display:none}
+@media(min-width:700px){
+  #assistant-focus-dialog #bank-assistant{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.95fr);grid-template-rows:auto auto auto minmax(0,1fr) auto auto;grid-template-areas:'head head' 'note note' 'starters starters' 'conversation plan' 'progress progress' 'composer composer'}
+  #assistant-focus-dialog .agent-head{grid-area:head}
+  #assistant-focus-dialog .agent-disclaimer{grid-area:note}
+  #assistant-focus-dialog .assistant-starters{grid-area:starters}
+  #assistant-focus-dialog .messages{grid-area:conversation;min-height:0;padding:20px;overflow:auto}
+  #assistant-focus-dialog #plan-container{grid-area:plan;max-height:none;min-height:0;padding:16px 18px 0 0;overflow:auto}
+  #assistant-focus-dialog #assistant-working{grid-area:progress}
+  #assistant-focus-dialog #chat-form{grid-area:composer}
+  #assistant-focus-dialog #bank-assistant:has(#plan-container:empty) .messages{grid-column:1/-1;padding:24px 36px}
+}
+@media(min-width:1151px){.workspace{grid-template-columns:minmax(340px,1fr) minmax(390px,440px)}}
+@media(max-width:930px){body.assistant-open .workspace>#bank-assistant{width:min(480px,calc(100% - 24px));height:auto;max-height:none}#bank-assistant .agent-head{padding:14px;gap:8px}body.assistant-open #bank-assistant .agent-head #handoff{font-size:11px;padding:4px}#bank-assistant .messages{min-height:70px}}
+@media(max-width:520px){#bank-assistant .agent-head #assistant-focus{display:none}#bank-assistant .agent-head h2{font-size:16px}#bank-assistant .agent-head #handoff{margin-left:auto}#bank-assistant .messages{padding:12px}#bank-assistant .answer-body{padding:12px}#bank-assistant .message p{font-size:13px}#bank-assistant .plan-card{padding:13px}#bank-assistant .plan-card h3{font-size:14px}.assistant-starters{padding:9px 12px 0}#bank-assistant #plan-container{padding:0 10px}#bank-assistant .agent-icon{width:32px;height:32px;font-size:21px}}
+@media(prefers-reduced-motion:reduce){#bank-assistant .messages{scroll-behavior:auto}}
+/* Voice is a separate consent/review surface; transaction controls remain in chat. */
+#bank-assistant .input-foot{flex-wrap:wrap;gap:6px 12px}
+#transfer-dialog{width:min(580px,calc(100% - 28px));padding:0;max-height:calc(100dvh - 32px);border:0;border-radius:18px;color:#434343;background:#f9f9f9;overflow:auto}
+#transfer-dialog::backdrop{background:#333333b8;backdrop-filter:blur(4px)}
+.transfer-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px;background:#424242;color:white;position:sticky;top:0;z-index:1}
+.transfer-dialog-head span{font-size:10px;letter-spacing:1px;color:#d7d7d7}.transfer-dialog-head h2{font-size:23px;color:white;margin:7px 0 0}
+.transfer-dialog-body{padding:20px 24px}.transfer-dialog-body>p{font-size:13px;line-height:1.8;margin-top:0}
+.transfer-progress{display:flex;gap:20px;justify-content:space-between;padding:12px 10px 12px 28px;background:#eeeeee;border-radius:9px;font-size:11px;color:#646464}
+#transfer-form{display:grid;gap:12px}#transfer-form>label{font-size:13px;font-weight:600}#transfer-form input,#transfer-form select{display:block;width:100%;box-sizing:border-box;background:white;border:1px solid #d3d3d3;border-radius:8px;padding:12px;color:#414141;font:inherit;margin-top:6px}
+#transfer-form input:focus,#transfer-form select:focus{outline:2px solid #9b9b9b;outline-offset:2px}#transfer-form .muted{margin:0;font-size:11px}#transfer-form .primary{min-height:44px;font-size:14px}
+.transfer-estimate{background:#f1f1f1;padding:12px;border-radius:8px;font-size:12px;line-height:1.8;margin:0}.transfer-error{color:#525252;font-size:12px;margin:0}.transfer-error:empty{display:none}
+.transfer-review{border:1px solid #e3e3e3;background:#f7f7f7;border-radius:12px;padding:13px;margin:12px 0}
+.transfer-review-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:space-between;font-size:13px}.transfer-review-head span{font-size:10px;color:#7b7b7b}
+.transfer-review dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;font-size:12px;margin:14px 0}.transfer-review dt{color:#767676}.transfer-review dd{margin:0;text-align:right;overflow-wrap:anywhere;font-weight:600}
+.transfer-gate{font-size:12px;background:#e9e9e9;color:#4e4e4e;border-radius:6px;padding:9px;line-height:1.6}
+.transfer-warning{background:#f2f2f2;border:1px solid #c8c8c8;border-radius:8px;padding:11px;color:#5d5d5d;font-size:12px;line-height:1.7}.transfer-warning p{margin:6px 0;overflow-wrap:anywhere}
+@media(max-width:520px){.transfer-dialog-head{padding:16px}.transfer-dialog-head h2{font-size:19px}.transfer-dialog-body{padding:16px}.transfer-progress{gap:12px;font-size:10px}.transfer-review dl{font-size:11px}}
+#bank-assistant #voice-open{touch-action:none;user-select:none;-webkit-user-select:none;background:#525252;color:white;border-radius:16px;padding:9px 16px;min-height:44px;cursor:pointer}
+#bank-assistant #voice-open.listening{background:#5c5c5c;box-shadow:0 0 0 3px #dddddd}
+#voice-live{padding:0 10px;font-size:11px;color:#777777}#voice-status{margin:5px 0;line-height:1.6}#voice-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:90px;overflow:auto;color:#444444;font-size:13px;margin:6px 0}#voice-preview:empty{display:none}
+#voice-consent-dialog{max-width:520px;width:calc(100% - 32px);box-sizing:border-box;border:1px solid #d5d5d5;border-radius:16px;padding:24px;color:#454545}#voice-consent-dialog p{font-size:13px;line-height:1.8}#voice-consent-dialog::backdrop{background:#333333b8}.privacy-mode #voice-preview{visibility:hidden}
+.bills-chat-card .bills-actions button[aria-pressed="true"]{background:#242424;color:#fff;border-color:#242424}
+.bills-chat-card .bills-row summary small{display:block;font-size:11px;color:#777;line-height:1.6;margin-top:3px}
+.bills-chat-card>.bills-actions{margin:12px 0 8px}
+.knowledge-sources{margin-top:14px;padding:12px 14px;border:1px solid #e7e7e7;border-radius:12px;background:#fafafa;color:#555;font-size:12px;line-height:1.65}
+.knowledge-sources summary{cursor:pointer;color:#444;font-weight:500}
+.knowledge-source{padding:12px 0;border-bottom:1px solid #ededed}
+.knowledge-source strong,.knowledge-source small{display:block}
+.knowledge-source small,.knowledge-sources>small{color:#777}
+.knowledge-source p{margin:6px 0}
+.message.reply-revealing > :not(.message-label):not(.answer-body),
+.message.reply-revealing .answer-body > :not(.answer-content),
+.message.reply-revealing .reply-block-pending {display:none!important}
